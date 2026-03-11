@@ -3,218 +3,368 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lily's Engineering Projects</title>
+  <title>Lily Smith | Engineering & Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary-rose: #e5989b; 
+      --soft-pink: #f4d3d2;    
+      --gradient-pink: linear-gradient(135deg, #f4d3d2 0%, #f8bbd0 100%);
+      --accent-dark: #6d5959;
+      --pcb-gold: #d4af37;
+      --bg: #fffafa;
+    }
+
+    html { scroll-behavior: smooth; cursor: none; }
+    
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background-color: #fff8fb;
-      color: #333;
-      line-height: 1.6;
+      font-family: 'Lora', serif;
+      background-color: var(--bg);
+      color: #4a4a4a;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
+
+    #custom-cursor {
+      width: 18px;
+      height: 18px;
+      background: var(--primary-rose);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      mix-blend-mode: multiply;
+      transition: transform 0.1s ease-out;
+      opacity: 0.8;
+      box-shadow: 0 0 10px var(--primary-rose);
+    }
+
+    h1 { font-family: 'Playfair Display', serif; }
+    h2, h3, nav a, .sub-title, .skill-tag { font-family: 'Montserrat', sans-serif; }
+
     header {
-      background-color: #ffd6e0;
-      color: #333;
+      height: 38vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--gradient-pink);
+      position: relative;
       text-align: center;
-      padding: 2rem 1rem;
-      border-bottom: 3px solid #ff9dbb;
+      clip-path: ellipse(150% 100% at 50% 0%);
     }
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
-      color: #693f4b;
+
+    .pcb-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1; opacity: 0.4;
     }
-    header p {
-      font-style: italic;
-      margin-top: 0.5rem;
+
+    .trace {
+      stroke: var(--pcb-gold);
+      stroke-width: 1.5;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: pcbDraw 4s ease-out forwards;
+      fill: none;
     }
+
+    @keyframes pcbDraw { to { stroke-dashoffset: 0; } }
+
+    .hero-text { position: relative; z-index: 10; }
+    header h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.8rem); color: var(--accent-dark); font-style: italic; letter-spacing: 1px; }
+    .sub-title { margin: 0; color: #777; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; }
+
     nav {
       display: flex;
       justify-content: center;
-      gap: 1rem;
-      background-color: #ffe5ec;
-      padding: 0.5rem;
-      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid var(--soft-pink);
     }
-    nav a {
-      text-decoration: none;
-      color: #693f4b;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-    nav a:hover {
-      color: #ff5c8a;
-    }
+
+    nav a { text-decoration: none; color: var(--accent-dark); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+    nav a:hover { color: var(--primary-rose); }
+
     section {
-      padding: 2rem 1rem;
-      max-width: 900px;
-      margin: auto;
+      padding: 4rem 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
     }
-    h2 {
-      color: #ff5c8a;
-      margin-bottom: 1rem;
+
+    .section-header h2 {
+      color: var(--primary-rose);
+      font-size: 1.4rem;
+      padding-left: 15px;
+      border-left: 3px solid var(--primary-rose);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      letter-spacing: 3px;
     }
-    .about-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: nowrap; /* prevents image from dropping below */
-}
 
-.about-container p {
-  flex: 1; /* lets the paragraph take remaining space */
-  margin: 0; /* removes extra space */
-}
+    /* --- ABOUT ME FIXED --- */
+    .about-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; }
+    
+    .image-container { position: relative; flex-shrink: 0; margin-top: 15px; }
+    
+    .image-container::before {
+      content: "";
+      position: absolute;
+      top: 12px; left: 12px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--primary-rose);
+      border-radius: 12px;
+    }
 
-.about-container img {
-  width: 180px;
-  height: auto;
-  border-radius: 50%;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  flex-shrink: 0; /* keeps the image from shrinking */
-}
+    .image-container img {
+      position: relative;
+      width: 210px;
+      border-radius: 12px;
+      transform: rotate(-4deg);
+      transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: block;
+      box-shadow: 10px 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .image-container:hover img {
+      transform: rotate(0deg) scale(1.08);
+    }
+
+    /* --- SKILLS CAROUSEL --- */
+    .skills-slider {
+      width: 100%;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      border: 1px solid var(--soft-pink);
+    }
+
+    .skills-track {
+      display: flex;
+      width: calc(250px * 16);
+      animation: scroll 30s linear infinite;
+    }
+
+    .skills-track:hover { animation-play-state: paused; }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-250px * 8)); }
+    }
+
+    .skill-tag {
+      flex-shrink: 0;
+      width: 200px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid var(--soft-pink);
+      margin: 0 25px;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .skill-tag:hover { background: var(--primary-rose); color: white; transform: translateY(-5px); }
+
+    /* --- PROJECTS --- */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; }
+    
     .project-card {
       background: white;
-      border-radius: 1rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      margin-bottom: 1.5rem;
-      padding: 1rem;
-      transition: transform 0.3s;
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid #f2f2f2;
+      transition: 0.4s ease;
+      position: relative;
     }
-    @media (max-width: 700px) {
-  .about-container {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-    .project-card:hover {
-      transform: translateY(-5px);
+
+    .project-card.featured { border: 1px solid var(--primary-rose); box-shadow: 0 10px 30px rgba(229, 152, 155, 0.1); }
+    
+    .featured-label {
+      position: absolute; top: -12px; right: 20px;
+      background: var(--primary-rose); color: white; font-size: 0.65rem; padding: 4px 12px;
+      border-radius: 50px; text-transform: uppercase; font-family: 'Montserrat', sans-serif;
     }
-    .project-card img {
-      width: 100%;
-      border-radius: 0.75rem;
-      margin-top: 0.5rem;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .gallery img {
-      width: 100%;
-      border-radius: 0.75rem;
-      transition: transform 0.3s;
-    }
-    .gallery img:hover {
-      transform: scale(1.05);
-    }
-    .quotes {
-      background-color: #ffe5ec;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin-top: 2rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    .quote {
-      font-style: italic;
-      background-color: white;
-      border-left: 4px solid #ff5c8a;
-      margin: 1rem 0;
-      padding: 1rem;
-      border-radius: 0.5rem;
-    }
-    .quote span {
-      display: block;
-      text-align: right;
-      font-weight: bold;
-      margin-top: 0.5rem;
-      color: #555;
-    }
-    footer {
-      text-align: center;
-      background-color: #ffd6e0;
-      padding: 1rem;
-      font-size: 0.9rem;
-      color: #444;
-      border-top: 3px solid #ff9dbb;
+
+    .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(229, 152, 155, 0.1); }
+    .project-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1.2rem 0; }
+
+    /* --- TESTIMONIALS --- */
+    .quotes-container { background: var(--soft-pink); border-radius: 30px; padding: 3rem; }
+    .quote { background: white; padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; border-left: 6px solid var(--primary-rose); font-style: italic; }
+    .quote span { display: block; text-align: right; font-weight: 600; margin-top: 1.2rem; color: var(--accent-dark); font-family: 'Montserrat', sans-serif; font-size: 0.8rem; text-transform: uppercase; }
+
+    /* --- FOOTER --- */
+    footer { text-align: center; padding: 6rem 1rem 3rem; background: var(--gradient-pink); clip-path: ellipse(150% 100% at 50% 100%); margin-top: 5rem; }
+    footer p { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* --- ANIMATION --- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.9s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 800px) {
+      .about-grid { flex-direction: column; text-align: center; align-items: center; }
+      #custom-cursor { display: none; }
+      html { cursor: auto; }
     }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+  <div id="custom-cursor"></div>
+
   <header>
-    <h1>Lily’s Engineering Projects</h1>
-    <p>Electrical Engineering at University of Detroit Mercy</p>
+    <svg class="pcb-overlay" viewBox="0 0 1000 300" preserveAspectRatio="none">
+      <path class="trace" d="M0 20 H 200 V 80 H 400 V 20 H 600" />
+      <path class="trace" d="M700 300 V 200 H 900 V 150 H 1000" />
+      <circle fill="white" cx="200" cy="80" r="4" />
+      <circle fill="white" cx="900" cy="150" r="4" />
+    </svg>
+    <div class="hero-text">
+      <h1>Lily Smith</h1>
+      <p class="sub-title">Engineering and Design</p>
+    </div>
   </header>
 
   <nav>
     <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#quotes">Quotes</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Portfolio</a>
+    <a href="#testimonials">Testimonials</a>
   </nav>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="about-container">
+  <section id="about" class="reveal">
+    <div class="section-header"><h2>About Me</h2></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi! I'm Lily Smith, a Junior Electrical Engineering student at the University of Detroit Mercy. I’ve always believed that engineering is at its best when it’s a mix of creative ideas and technical grit.</p>
+        <p>My real passion lies in <strong>Research & Development (R&D)</strong>. I love the challenge of taking a theoretical circuit or a messy sketch and turning it into a functional, user-friendly product.</p>
+        <p>Whether I’m working in KiCAD for a new PCB design or debugging a program, I’m driven by the process of iteration and the "what if" phase of development. For me, product design isn't just about making things work; it’s about trying new things and pushing technology to be more intuitive, efficient, and exciting.</p>
+      </div>
+      <div class="image-container">
+        <img src="me.JPEG" alt="Lily Smith">
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-header"><h2>Technical Toolkit</h2></div>
+    <div class="skills-slider">
+      <div class="skills-track">
+        <div class="skill-tag">KiCAD</div>
+        <div class="skill-tag">NI Multisim</div>
+        <div class="skill-tag">MATLAB</div>
+        <div class="skill-tag">System Verilog</div>
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">C / C++</div>
+        <div class="skill-tag">Embedded Systems</div>
+        <div class="skill-tag">PCB Milling</div>
+        <div class="skill-tag">Digital Logic</div>
+        <div class="skill-tag">Arduino</div>
+        <div class="skill-tag">KiCAD</div>
+        <div class="skill-tag">MATLAB</div>
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">C / C++</div>
+        <div class="skill-tag">Embedded Systems</div>
+        <div class="skill-tag">PCB Milling</div>
+        <div class="skill-tag">Digital Logic</div>
+        <div class="skill-tag">Arduino</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-header"><h2>Portfolio</h2></div>
+    <div class="project-grid">
+      <div class="project-card featured">
+        <div class="featured-label">Newest</div>
+        <h3>Autonomous Color Tracking Robot</h3>
+        <p>This project involved designing and constructing a custom electronic system that integrates a PixyCam 3 for color-tracking input, infrared (IR) sensors for obstacle detection, and motor control circuitry. The system enables the robot to identify and follow a designated color target while simultaneously detecting and avoiding obstacles in its path. </p>
+        <img src="robot.JPG" alt="New Project">
+      </div>
+       <div class="project-card featured">
+        <div class="featured-label">Newest</div>
+        <h3>Precision Finger Force Sensing for Assistive Technologies</h3>
+        <p>This research project focuses on developing a circuit that will accurately measure small finger forces involved pinching or pressing an injector. The system is designed to capture subtle force variations with high sensitivity. This work contributes to the development and evaluation of assistive technologies that support individuals with limited hand strength or dexterity. </p>
+        <img src="finger.jpg" alt="New Project">
+      </div>
       
-      <p>Hi! I'm Lily Smith, a junior attending University of Detroit Mercy. I am majoring in Electrical Engineering, and I'm interested in pursuing a career in product development. This page shows off all of my favorite projects that I've worked on over the past few years. I enjoy mixing my creative ideas with technological applications through circuit design and programming. I believe engineering is all about trying new things and having fun!</p>
-      <img src="me.JPEG" alt="Photo of Lily Smith">
+      <div class="project-card">
+        <h3>PCB Mill & Design</h3>
+        <p>In Summer 2025, my job was to learn to setup and use a Tormach XS CNC mill to mill simple printed circuit boards. I also learned KiCAD and a little bit of CircuitMaker to design PCBs. I was even a teaching assistant for a microelectronics teacher bootcamp.</p>
+        <img src="pcb.png" alt="PCB">
+      </div>
+
+      <div class="project-card">
+        <h3>Code Clash Arena</h3>
+        <p>A proposal and prototype for an educational exhibit for a local children's science museum, Science Central. This exhibit would combine hands-on coding with interactive fun, allowing kids to program robots and watch their decisions come to life in a thrilling simulated battle. </p>
+        <img src="codeclash.JPG" alt="Museum">
+      </div>
+<!---This project used an Arduino Uno, a PN532 NFC chip reader, a program written in Arduino IDE, and a program written in Python to output the animations.-->
+      
+
+      <div class="project-card">
+        <h3>ASCII Art Game</h3>
+        <p>A text-based choose your own adventure game made fully in C, playable on the command line.</p>
+        <img src="textgame1.png" alt="Game">
+      </div>
+
+      <div class="project-card">
+        <h3>Data Analysis App</h3>
+        <p>A MATLAB-based app that allows users to input a text file or Excel sheet of data, then produces a best fit curve on the scaled axes selected by the user.</p>
+        <img src="app.png" alt="App">
+      </div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project-card">
-      <h3>Code Clash Arena Museum Exhibit</h3>
-      <p>A proposal and prototype for an educational exhibit for a local children's science museum, Science Central. This exhibit would combine hands-on coding with interactive fun, allowing kids to program robots and watch their decisions come to life in a thrilling simulated battle. </p>
-      <img src="museum1.png" alt="Photo of Code Clash Arena promotional flyer">
-      <p>This project used an Arduino Uno, a PN532 NFC chip reader, a program written in Arduino IDE, and a program written in Python to output the animations. See the animations in the Video Gallery section. </p>
-    </div>
-    <div class="project-card">
-      <h3>Text Based ASCII Art Game</h3>
-      <p>A text-based choose your own adventure game made fully in C, playable on the command line.</p>
-      <img src="textgame1.png" alt="Screenshot of ASCII Art Game">
-    </div>
-     <div class="project-card">
-      <h3>PCB Mill and Circuit Design </h3>
-      <p> My project this summer was to learn to setup and use a Tormach XS CNC mill to mill simple printed circuit boards. I also learned KiCAD and a little bit of CircuitMaker to design PCBs. I was even a teaching assistant for a microelectronics teacher bootcamp. </p>
-      <img src="pcb.png" alt="Photo of PCB Design">
-    </div>
-    <div class="project-card">
-      <h3>Data Analysis App</h3>
-      <p>A MATLAB-based app that allows users to input a text file or Excel sheet of data, then produces a best fit curve on the scaled axes selected by the user.</p>
-      <img src="app.png" alt="Photo of App Interface">
-    </div>
-  </section>
-
-  <section id="gallery">
-    <h2>Video Gallery</h2>
-    <div class="gallery">
-      <img src="codeclash.gif" alt="Project 1">
-      <img src="pcbmill1.gif" alt="Project 3">
-    </div>
-  </section>
-
-  <section id="quotes">
-    <h2>Quotes</h2>
-    <div class="quotes">
+  <section id="testimonials" class="reveal">
+    <div class="section-header"><h2>Testimonials</h2></div>
+    <div class="quotes-container">
       <div class="quote">
         “For her final project, Liliana proposed a prototype that exceeded expectations in both technical execution and conceptual depth. Her ability to apply engineering principles in a hands-on way is great and highlights her potential as a future leader in the field.”
-        <span>– Lily's Intro to Electrical Engineering Professor, on the Code Clash Arena project</span>
+        <span>– Intro to EE Professor</span>
       </div>
       <div class="quote">
-        “Socially, Liliana is always a joy to have in class. Smart and witty, she can always be counted on to keep the mood light and fun, without sacrificing the rigors of the course.”
-        <span>– Lily's High School Physics Teacher, on what she brings to the table</span>
+        “Smart and witty, she can always be counted on to keep the mood light and fun, without sacrificing the rigors of the course.”
+        <span>– My favorite HS Physics teacher</span>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2025 Lily Smith | Built with ♡</p>
-    <p>if you made it this far, thank you for your time!</p>
+    <p>© 2026 Lily Smith • Built with ♡</p>
+    <p style="font-size: 10px; opacity: 0.6; margin-top: 20px;">if you made it this far, thank you for your time!</p>
   </footer>
+
+  <script>
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX - 9 + 'px';
+      cursor.style.top = e.clientY - 9 + 'px';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
