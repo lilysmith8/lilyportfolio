@@ -1,0 +1,221 @@
+previous code if all else fails 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lily's Engineering Projects</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8fb;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #ffd6e0;
+      color: #333;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom: 3px solid #ff9dbb;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #693f4b;
+    }
+    header p {
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background-color: #ffe5ec;
+      padding: 0.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #693f4b;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ff5c8a;
+    }
+    section {
+      padding: 2rem 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #ff5c8a;
+      margin-bottom: 1rem;
+    }
+    .about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: nowrap; /* prevents image from dropping below */
+}
+
+.about-container p {
+  flex: 1; /* lets the paragraph take remaining space */
+  margin: 0; /* removes extra space */
+}
+
+.about-container img {
+  width: 180px;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  flex-shrink: 0; /* keeps the image from shrinking */
+}
+    .project-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+    @media (max-width: 700px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .project-card img {
+      width: 100%;
+      border-radius: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 0.75rem;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .quotes {
+      background-color: #ffe5ec;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .quote {
+      font-style: italic;
+      background-color: white;
+      border-left: 4px solid #ff5c8a;
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+    .quote span {
+      display: block;
+      text-align: right;
+      font-weight: bold;
+      margin-top: 0.5rem;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      background-color: #ffd6e0;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #444;
+      border-top: 3px solid #ff9dbb;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Lily’s Engineering Projects</h1>
+    <p>Electrical Engineering at University of Detroit Mercy</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#quotes">Quotes</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+      
+      <p>Hi! I'm Lily Smith, a junior attending University of Detroit Mercy. I am majoring in Electrical Engineering, and I'm interested in pursuing a career in product development. This page shows off all of my favorite projects that I've worked on over the past few years. I enjoy mixing my creative ideas with technological applications through circuit design and programming. I believe engineering is all about trying new things and having fun!</p>
+      <img src="me.JPEG" alt="Photo of Lily Smith">
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>Code Clash Arena Museum Exhibit</h3>
+      <p>A proposal and prototype for an educational exhibit for a local children's science museum, Science Central. This exhibit would combine hands-on coding with interactive fun, allowing kids to program robots and watch their decisions come to life in a thrilling simulated battle. </p>
+      <img src="museum1.png" alt="Photo of Code Clash Arena promotional flyer">
+      <p>This project used an Arduino Uno, a PN532 NFC chip reader, a program written in Arduino IDE, and a program written in Python to output the animations. See the animations in the Video Gallery section. </p>
+    </div>
+    <div class="project-card">
+      <h3>Text Based ASCII Art Game</h3>
+      <p>A text-based choose your own adventure game made fully in C, playable on the command line.</p>
+      <img src="textgame1.png" alt="Screenshot of ASCII Art Game">
+    </div>
+     <div class="project-card">
+      <h3>PCB Mill and Circuit Design </h3>
+      <p> My project this summer was to learn to setup and use a Tormach XS CNC mill to mill simple printed circuit boards. I also learned KiCAD and a little bit of CircuitMaker to design PCBs. I was even a teaching assistant for a microelectronics teacher bootcamp. </p>
+      <img src="pcb.png" alt="Photo of PCB Design">
+    </div>
+    <div class="project-card">
+      <h3>Data Analysis App</h3>
+      <p>A MATLAB-based app that allows users to input a text file or Excel sheet of data, then produces a best fit curve on the scaled axes selected by the user.</p>
+      <img src="app.png" alt="Photo of App Interface">
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Video Gallery</h2>
+    <div class="gallery">
+      <img src="codeclash.gif" alt="Project 1">
+      <img src="pcbmill1.gif" alt="Project 3">
+    </div>
+  </section>
+
+  <section id="quotes">
+    <h2>Quotes</h2>
+    <div class="quotes">
+      <div class="quote">
+        “For her final project, Liliana proposed a prototype that exceeded expectations in both technical execution and conceptual depth. Her ability to apply engineering principles in a hands-on way is great and highlights her potential as a future leader in the field.”
+        <span>– Lily's Intro to Electrical Engineering Professor, on the Code Clash Arena project</span>
+      </div>
+      <div class="quote">
+        “Socially, Liliana is always a joy to have in class. Smart and witty, she can always be counted on to keep the mood light and fun, without sacrificing the rigors of the course.”
+        <span>– Lily's High School Physics Teacher, on what she brings to the table</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Lily Smith | Built with ♡</p>
+    <p>if you made it this far, thank you for your time!</p>
+  </footer>
+</body>
+</html>
