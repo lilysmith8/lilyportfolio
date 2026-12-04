@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lily Smith | Engineering & Design</title>
+  <title>Lily Smith | Electrical Engineering</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -15,7 +15,7 @@
       --bg: #fffafa;
     }
 
-    html { scroll-behavior: smooth; cursor: none; }
+    html { scroll-behavior: smooth; }
     
     body {
       margin: 0;
@@ -26,25 +26,12 @@
       overflow-x: hidden;
     }
 
-    #custom-cursor {
-      width: 18px;
-      height: 18px;
-      background: var(--primary-rose);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 10000;
-      mix-blend-mode: multiply;
-      transition: transform 0.1s ease-out;
-      opacity: 0.8;
-      box-shadow: 0 0 10px var(--primary-rose);
-    }
-
     h1 { font-family: 'Playfair Display', serif; }
-    h2, h3, nav a, .sub-title, .skill-tag { font-family: 'Montserrat', sans-serif; }
+    h2, h3, h4, nav a, .sub-title, .skill-tag, .reset-btn, .contact-link, .resume-meta { font-family: 'Montserrat', sans-serif; }
 
     header {
-      height: 38vh;
+      height: 26vh;
+      min-height: 165px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -72,16 +59,17 @@
     @keyframes pcbDraw { to { stroke-dashoffset: 0; } }
 
     .hero-text { position: relative; z-index: 10; }
-    header h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.8rem); color: var(--accent-dark); font-style: italic; letter-spacing: 1px; }
-    .sub-title { margin: 0; color: #777; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; }
+    header h1 { margin: 0; font-size: clamp(1.85rem, 6vw, 3rem); color: var(--accent-dark); font-style: italic; letter-spacing: 1px; }
+    .sub-title { margin: 0.25rem 0 0; color: #777; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; }
 
     nav {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 2.5rem;
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(10px);
-      padding: 1.2rem;
+      padding: 0.9rem 1.2rem;
       position: sticky;
       top: 0;
       z-index: 999;
@@ -92,7 +80,7 @@
     nav a:hover { color: var(--primary-rose); }
 
     section {
-      padding: 4rem 1.5rem;
+      padding: 3.5rem 1.5rem;
       max-width: 950px;
       margin: 0 auto;
     }
@@ -103,14 +91,14 @@
       padding-left: 15px;
       border-left: 3px solid var(--primary-rose);
       text-transform: uppercase;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
       letter-spacing: 3px;
     }
 
-    /* --- ABOUT ME FIXED --- */
+    /* --- ABOUT ME --- */
     .about-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; }
     
-    .image-container { position: relative; flex-shrink: 0; margin-top: 15px; }
+    .image-container { position: relative; flex-shrink: 0; margin-top: -12px; }
     
     .image-container::before {
       content: "";
@@ -123,63 +111,53 @@
 
     .image-container img {
       position: relative;
-      width: 210px;
+      width: 232px;
       border-radius: 12px;
-      transform: rotate(-4deg);
-      transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       display: block;
       box-shadow: 10px 10px 25px rgba(0,0,0,0.06);
     }
 
-    .image-container:hover img {
-      transform: rotate(0deg) scale(1.08);
-    }
-
-    /* --- SKILLS CAROUSEL --- */
-    .skills-slider {
-      width: 100%;
-      height: 100px;
+    /* --- FILTERABLE SKILLS LIST --- */
+    .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
       display: flex;
-      align-items: center;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 20px;
-      border: 1px solid var(--soft-pink);
-    }
-
-    .skills-track {
-      display: flex;
-      width: calc(250px * 16);
-      animation: scroll 30s linear infinite;
-    }
-
-    .skills-track:hover { animation-play-state: paused; }
-
-    @keyframes scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-250px * 8)); }
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .skill-tag {
-      flex-shrink: 0;
-      width: 200px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: white;
       border: 1px solid var(--soft-pink);
-      margin: 0 25px;
-      border-radius: 15px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent-dark);
       text-transform: uppercase;
       letter-spacing: 1px;
-      transition: 0.3s;
+      cursor: pointer;
+      transition: 0.25s ease;
     }
 
-    .skill-tag:hover { background: var(--primary-rose); color: white; transform: translateY(-5px); }
+    .skill-tag:hover {
+      border-color: var(--primary-rose);
+      transform: translateY(-2px);
+    }
+
+    .skill-tag.active {
+      background: var(--primary-rose);
+      border-color: var(--primary-rose);
+      color: white;
+    }
+
+    .filter-status {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #777;
+      min-height: 1.4em;
+    }
 
     /* --- PROJECTS --- */
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; }
@@ -193,6 +171,8 @@
       position: relative;
     }
 
+    .project-card.hidden { display: none; }
+
     .project-card.featured { border: 1px solid var(--primary-rose); box-shadow: 0 10px 30px rgba(229, 152, 155, 0.1); }
     
     .featured-label {
@@ -204,13 +184,134 @@
     .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(229, 152, 155, 0.1); }
     .project-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1.2rem 0; }
 
-    /* --- TESTIMONIALS --- */
-    .quotes-container { background: var(--soft-pink); border-radius: 30px; padding: 3rem; }
-    .quote { background: white; padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; border-left: 6px solid var(--primary-rose); font-style: italic; }
-    .quote span { display: block; text-align: right; font-weight: 600; margin-top: 1.2rem; color: var(--accent-dark); font-family: 'Montserrat', sans-serif; font-size: 0.8rem; text-transform: uppercase; }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: white;
+      border: 1px dashed var(--primary-rose);
+      border-radius: 20px;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .empty-state.visible { display: block; }
+
+    .reset-btn {
+      margin-top: 1rem;
+      background: var(--primary-rose);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    /* --- RESUME --- */
+    .resume-box {
+      background: white;
+      border: 1px solid var(--soft-pink);
+      border-radius: 20px;
+      padding: 2.2rem;
+    }
+
+    .resume-block {
+      margin-bottom: 2rem;
+    }
+
+    .resume-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-block h3 {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid var(--soft-pink);
+      padding-bottom: 0.4rem;
+    }
+
+    .resume-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .resume-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-item h4 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #4a4a4a;
+    }
+
+    .resume-meta {
+      font-size: 0.72rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    .resume-item ul, .resume-block > ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .resume-item li, .resume-block > ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* --- CONTACT --- */
+    .contact-card {
+      background: white;
+      border: 1px solid var(--soft-pink);
+      border-radius: 20px;
+      padding: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-card p {
+      margin: 0;
+      max-width: 520px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      background: white;
+      border: 1px solid var(--primary-rose);
+      color: var(--accent-dark);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.25s ease;
+    }
+
+    .contact-link:hover {
+      background: var(--primary-rose);
+      color: white;
+      transform: translateY(-2px);
+    }
 
     /* --- FOOTER --- */
-    footer { text-align: center; padding: 6rem 1rem 3rem; background: var(--gradient-pink); clip-path: ellipse(150% 100% at 50% 100%); margin-top: 5rem; }
+    footer { text-align: center; padding: 5rem 1rem 3rem; background: var(--gradient-pink); clip-path: ellipse(150% 100% at 50% 100%); margin-top: 4rem; }
     footer p { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 
     /* --- ANIMATION --- */
@@ -219,14 +320,13 @@
 
     @media (max-width: 800px) {
       .about-grid { flex-direction: column; text-align: center; align-items: center; }
-      #custom-cursor { display: none; }
-      html { cursor: auto; }
+      .image-container { margin-top: 0; }
+      .contact-card { flex-direction: column; text-align: center; }
+      .contact-links { justify-content: center; }
     }
   </style>
 </head>
 <body>
-
-  <div id="custom-cursor"></div>
 
   <header>
     <svg class="pcb-overlay" viewBox="0 0 1000 300" preserveAspectRatio="none">
@@ -237,7 +337,7 @@
     </svg>
     <div class="hero-text">
       <h1>Lily Smith</h1>
-      <p class="sub-title">Engineering and Design</p>
+      <p class="sub-title">Electrical Engineering</p>
     </div>
   </header>
 
@@ -245,16 +345,16 @@
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Portfolio</a>
-    <a href="#testimonials">Testimonials</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
   </nav>
 
   <section id="about" class="reveal">
     <div class="section-header"><h2>About Me</h2></div>
     <div class="about-grid">
       <div class="about-text">
-        <p>Hi! I'm Lily Smith, a Junior Electrical Engineering student at the University of Detroit Mercy. I’ve always believed that engineering is at its best when it’s a mix of creative ideas and technical grit.</p>
-        <p>My real passion lies in <strong>Research & Development (R&D)</strong>. I love the challenge of taking a theoretical circuit or a messy sketch and turning it into a functional, user-friendly product.</p>
-        <p>Whether I’m working in KiCAD for a new PCB design or debugging a program, I’m driven by the process of iteration and the "what if" phase of development. For me, product design isn't just about making things work; it’s about trying new things and pushing technology to be more intuitive, efficient, and exciting.</p>
+        <p>Hi! I'm Lily Smith, a Junior Electrical Engineering student at the University of Detroit Mercy. I enjoy building hardware from scratch, debugging circuits, and seeing how ideas on paper turn into working physical systems.</p>
+        <p>I recently completed a Manufacturing Controls Internship at General Motors, where I gained experience working with industrial automation and control systems. I've also worked on STEM curriculum development and as a teaching assistant for high school and early college students, helping them explore circuits, coding, and hands-on lab projects. My internship gave me valuable experience in manufacturing, but I'm interested in exploring different areas of electrical engineering. I am especially interested in product development, testing, and research. I enjoy learning how things work, solving problems, and getting involved in projects from the initial idea through testing and development.</p>
       </div>
       <div class="image-container">
         <img src="me.JPEG" alt="Lily Smith">
@@ -264,100 +364,167 @@
 
   <section id="skills" class="reveal">
     <div class="section-header"><h2>Technical Toolkit</h2></div>
-    <div class="skills-slider">
-      <div class="skills-track">
-        <div class="skill-tag">KiCAD</div>
-        <div class="skill-tag">NI Multisim</div>
-        <div class="skill-tag">MATLAB</div>
-        <div class="skill-tag">System Verilog</div>
-        <div class="skill-tag">Python</div>
-        <div class="skill-tag">C / C++</div>
-        <div class="skill-tag">Embedded Systems</div>
-        <div class="skill-tag">PCB Milling</div>
-        <div class="skill-tag">Digital Logic</div>
-        <div class="skill-tag">Arduino</div>
-        <div class="skill-tag">KiCAD</div>
-        <div class="skill-tag">MATLAB</div>
-        <div class="skill-tag">Python</div>
-        <div class="skill-tag">C / C++</div>
-        <div class="skill-tag">Embedded Systems</div>
-        <div class="skill-tag">PCB Milling</div>
-        <div class="skill-tag">Digital Logic</div>
-        <div class="skill-tag">Arduino</div>
-      </div>
-    </div>
+    <ul class="skills-list" role="list">
+      <li><button type="button" class="skill-tag active" data-filter="all">All Projects</button></li>
+      <li><button type="button" class="skill-tag" data-filter="kicad">KiCAD</button></li>
+      <li><button type="button" class="skill-tag" data-filter="multisim">NI Multisim</button></li>
+      <li><button type="button" class="skill-tag" data-filter="matlab">MATLAB</button></li>
+      <li><button type="button" class="skill-tag" data-filter="system-verilog">System Verilog</button></li>
+      <li><button type="button" class="skill-tag" data-filter="python">Python</button></li>
+      <li><button type="button" class="skill-tag" data-filter="c-cpp">C / C++</button></li>
+      <li><button type="button" class="skill-tag" data-filter="embedded">Embedded Systems</button></li>
+      <li><button type="button" class="skill-tag" data-filter="pcb-milling">PCB Milling</button></li>
+      <li><button type="button" class="skill-tag" data-filter="digital-logic">Digital Logic</button></li>
+      <li><button type="button" class="skill-tag" data-filter="arduino">Arduino</button></li>
+      <li><button type="button" class="skill-tag" data-filter="analog">Analog Circuits</button></li>
+      <li><button type="button" class="skill-tag" data-filter="biomedical">Biomedical Engineering</button></li>
+    </ul>
+    <p class="filter-status" id="filter-status">Showing all projects</p>
   </section>
 
   <section id="projects" class="reveal">
     <div class="section-header"><h2>Portfolio</h2></div>
     <div class="project-grid">
-      <div class="project-card featured">
+      <div class="project-card featured" data-tags="c-cpp embedded">
         <div class="featured-label">Newest</div>
+        <h3>Low-RAM Microcontroller Photo Booth</h3>
+        <p>Engineered an embedded photo booth on a memory-constrained microcontroller that captures camera frames, processes and dithers image data within strict RAM limits, and transmits bitmaps directly to a thermal receipt printer for instant physical prints.</p>
+        <img src="photobooth.jpg" alt="Microcontroller Thermal Receipt Photo Booth">
+      </div>
+
+      <div class="project-card featured" data-tags="analog multisim">
+        <div class="featured-label">Newest</div>
+        <h3>Fully Analog Karaoke Machine</h3>
+        <p>Built an all-analog audio processing circuit capable of vocal suppression and signal mixing without digital signal processors. Combined operational amplifier stages, active filters, and audio amplifiers to isolate accompaniment tracks and mix live microphone input in real time.</p>
+        <img src="karaoke.jpg" alt="Fully Analog Karaoke Machine">
+      </div>
+
+      <div class="project-card" data-tags="biomedical arduino c-cpp embedded">
+        <h3>Robotic Arm &amp; Elbow Exoskeleton</h3>
+        <p>Developed an arm and elbow robotic exoskeleton equipped with force measurement sensors and Arduino / C++ control software to monitor and assist joint movement.</p>
+        <img src="exoskeleton.jpg" alt="Robotic Arm and Elbow Exoskeleton">
+      </div>
+
+      <div class="project-card" data-tags="system-verilog digital-logic">
+        <h3>FPGA Digital Logic Distance Sensor</h3>
+        <p>Designed and implemented an ultrasonic distance measurement system using pure digital logic on an FPGA. Built custom hardware description modules to trigger sensor pulses, measure echo timing intervals, and output real-time distance readings without relying on a traditional microcontroller.</p>
+        <img src="fpga_sensor.jpg" alt="FPGA Digital Logic Distance Sensor">
+      </div>
+
+      <div class="project-card" data-tags="c-cpp embedded arduino">
         <h3>Autonomous Color Tracking Robot</h3>
-        <p>This project involved designing and constructing a custom electronic system that integrates a PixyCam 3 for color-tracking input, infrared (IR) sensors for obstacle detection, and motor control circuitry. The system enables the robot to identify and follow a designated color target while simultaneously detecting and avoiding obstacles in its path. </p>
-        <img src="robot.JPG" alt="New Project">
+        <p>Designed and constructed a custom electronic system integrating a PixyCam 3 for color-tracking input, infrared (IR) sensors for obstacle detection, and motor control circuitry, enabling the robot to follow a designated color target while avoiding obstacles.</p>
+        <img src="robot.JPG" alt="Autonomous Color Tracking Robot">
       </div>
-       <div class="project-card featured">
-        <div class="featured-label">Newest</div>
+
+      <div class="project-card" data-tags="analog multisim kicad biomedical">
         <h3>Precision Finger Force Sensing for Assistive Technologies</h3>
-        <p>This research project focuses on developing a circuit that will accurately measure small finger forces involved pinching or pressing an injector. The system is designed to capture subtle force variations with high sensitivity. This work contributes to the development and evaluation of assistive technologies that support individuals with limited hand strength or dexterity. </p>
-        <img src="finger.jpg" alt="New Project">
+        <p>Developed a high-sensitivity sensing circuit to accurately measure subtle finger forces involved in pinching or pressing an injector, supporting the evaluation of assistive technologies for individuals with limited hand strength or dexterity.</p>
+        <img src="finger.jpg" alt="Precision Finger Force Sensing">
       </div>
       
-      <div class="project-card">
+      <div class="project-card" data-tags="kicad pcb-milling">
         <h3>PCB Mill & Design</h3>
-        <p>In Summer 2025, my job was to learn to setup and use a Tormach XS CNC mill to mill simple printed circuit boards. I also learned KiCAD and a little bit of CircuitMaker to design PCBs. I was even a teaching assistant for a microelectronics teacher bootcamp.</p>
-        <img src="pcb.png" alt="PCB">
+        <p>Operated a Tormach XS CNC mill to fabricate custom printed circuit boards designed in KiCAD and CircuitMaker, and served as a teaching assistant for a microelectronics teacher bootcamp.</p>
+        <img src="pcb.png" alt="PCB Mill and Design">
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-tags="arduino python c-cpp">
         <h3>Code Clash Arena</h3>
-        <p>A proposal and prototype for an educational exhibit for a local children's science museum, Science Central. This exhibit would combine hands-on coding with interactive fun, allowing kids to program robots and watch their decisions come to life in a thrilling simulated battle. </p>
-        <img src="codeclash.jpg" alt="Museum">
+        <p>Created a proposal and interactive prototype for Science Central children's science museum combining hands-on coding with robot battles, built using an Arduino Uno, PN532 NFC reader, and Python animations.</p>
+        <img src="codeclash.JPG" alt="Code Clash Arena">
       </div>
-<!---This project used an Arduino Uno, a PN532 NFC chip reader, a program written in Arduino IDE, and a program written in Python to output the animations.-->
-      
 
-      <div class="project-card">
+      <div class="project-card" data-tags="c-cpp">
         <h3>ASCII Art Game</h3>
-        <p>A text-based choose your own adventure game made fully in C, playable on the command line.</p>
-        <img src="textgame1.png" alt="Game">
+        <p>A text-based choose-your-own-adventure game built entirely in C and playable directly on the command line.</p>
+        <img src="textgame1.png" alt="ASCII Art Game">
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-tags="matlab">
         <h3>Data Analysis App</h3>
-        <p>A MATLAB-based app that allows users to input a text file or Excel sheet of data, then produces a best fit curve on the scaled axes selected by the user.</p>
-        <img src="app.png" alt="App">
+        <p>A MATLAB-based application that imports text or Excel datasets and generates best-fit curves across user-selected scaled axes.</p>
+        <img src="app.png" alt="Data Analysis App">
+      </div>
+    </div>
+
+    <div class="empty-state" id="empty-state">
+      <p>No projects tagged with that skill yet.</p>
+      <button type="button" class="reset-btn" id="reset-filter">Show All Projects</button>
+    </div>
+  </section>
+
+  <section id="resume" class="reveal">
+    <div class="section-header"><h2>Resume</h2></div>
+    <div class="resume-box">
+      <div class="resume-block">
+        <h3>Education</h3>
+        <div class="resume-item">
+          <h4>University of Detroit Mercy — Detroit, MI</h4>
+          <p class="resume-meta">Bachelor of Electrical Engineering • Expected May 2028 • GPA: 3.71</p>
+          <p>Clare Boothe Luce Scholarship for Women in Engineering (Merit-Based Full Tuition Recipient).</p>
+        </div>
+        <div class="resume-item">
+          <h4>Purdue University Fort Wayne — Fort Wayne, IN</h4>
+          <p class="resume-meta">Bachelor of Science in Electrical Engineering (Pre-Engineering Coursework) • Aug 2023 – May 2025 • GPA: 3.86 / 4.00</p>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h3>Experience</h3>
+        <div class="resume-item">
+          <h4>Paint Process Intern — General Motors (Lake Orion, MI)</h4>
+          <p class="resume-meta">May 2026 – August 2026</p>
+          <ul>
+            <li>Designed and evaluated masking concepts with cross-functional engineering teams to protect critical components while meeting safety and quality requirements.</li>
+            <li>Automated processing of hundreds of robot fault logs to highlight recurring issues and speed up root-cause analysis.</li>
+            <li>Supported programming and fine-tuning of industrial robots using teach pendants and offline tools to improve path quality and cycle time.</li>
+            <li>Helped develop a vision-based inspection concept to detect wear or damage on production tooling automatically.</li>
+            <li>Analyzed tooling and material options using cost, durability, and manufacturability criteria for high-volume production.</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <h4>Research Assistant — University of Detroit Mercy (Detroit, MI)</h4>
+          <p class="resume-meta">May 2025 – Present</p>
+          <ul>
+            <li>Conducted background research and prototyping for sensor testing and exoskeleton applications.</li>
+            <li>Designed, built, and tested circuits using LabVIEW for data acquisition.</li>
+            <li>Supported a microelectronics teacher bootcamp covering PCB design (KiCad, CircuitMaker, Multisim), semiconductor/wafer fabrication, soldering labs, and CNC vs. outsourced PCB fabrication.</li>
+            <li>Operated and configured a Tormach XS CNC mill to fabricate custom PCB designs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h3>Skills &amp; Leadership</h3>
+        <ul>
+          <li><strong>Robotics &amp; Simulation:</strong> FANUC ROBOGUIDE for programming and simulating paint robots in automotive topcoat booths.</li>
+          <li><strong>PCB Design &amp; Research Tools:</strong> KiCad, Multisim, and LabVIEW for circuit simulation, PCB layout, data acquisition, and system testing.</li>
+          <li><strong>Collaboration &amp; Mentorship:</strong> Teaching Assistant in the SEED Bridge Program for incoming engineering freshmen; mentor in the SEED Peer Mentoring Program for engineering and computer science underclassmen.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="testimonials" class="reveal">
-    <div class="section-header"><h2>Testimonials</h2></div>
-    <div class="quotes-container">
-      <div class="quote">
-        “For her final project, Liliana proposed a prototype that exceeded expectations in both technical execution and conceptual depth. Her ability to apply engineering principles in a hands-on way is great and highlights her potential as a future leader in the field.”
-        <span>– Intro to EE Professor</span>
-      </div>
-      <div class="quote">
-        “Smart and witty, she can always be counted on to keep the mood light and fun, without sacrificing the rigors of the course.”
-        <span>– My favorite HS Physics teacher</span>
+  <section id="contact" class="reveal">
+    <div class="section-header"><h2>Contact</h2></div>
+    <div class="contact-card">
+      <p>Want to connect about projects or opportunities?</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:smithle3@udmercy.edu">Email</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/lily-smith-35650a313/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="contact-link" href="https://github.com/lilysmith8" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Lily Smith • Built with ♡</p>
+    <p>© 2026 Lily Smith</p>
     <p style="font-size: 10px; opacity: 0.6; margin-top: 20px;">if you made it this far, thank you for your time!</p>
   </footer>
 
   <script>
-    const cursor = document.getElementById('custom-cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX - 9 + 'px';
-      cursor.style.top = e.clientY - 9 + 'px';
-    });
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('active');
@@ -365,6 +532,40 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const filterButtons = document.querySelectorAll('.skill-tag');
+    const projectCards = document.querySelectorAll('.project-card');
+    const filterStatus = document.getElementById('filter-status');
+    const emptyState = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filter');
+
+    function applyFilter(filterValue, labelText) {
+      filterButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filterValue);
+      });
+
+      let visibleCount = 0;
+      projectCards.forEach(card => {
+        const tags = (card.dataset.tags || '').split(/\s+/);
+        const matches = filterValue === 'all' || tags.includes(filterValue);
+        card.classList.toggle('hidden', !matches);
+        if (matches) visibleCount++;
+      });
+
+      emptyState.classList.toggle('visible', visibleCount === 0);
+      filterStatus.textContent = filterValue === 'all'
+        ? `Showing all ${visibleCount} projects`
+        : `Showing ${visibleCount} project${visibleCount === 1 ? '' : 's'} for ${labelText}`;
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter, btn.textContent.trim());
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    resetBtn.addEventListener('click', () => applyFilter('all', 'All Projects'));
   </script>
 </body>
 </html>
