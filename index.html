@@ -1,498 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lily Smith | Electrical Engineering</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary-rose: #e5989b; 
-      --soft-pink: #f4d3d2;    
-      --gradient-pink: linear-gradient(135deg, #f4d3d2 0%, #f8bbd0 100%);
-      --accent-dark: #6d5959;
-      --pcb-gold: #d4af37;
-      --bg: #fffafa;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lily Smith | Electrical Engineering</title>
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e5989b;--pink:#f4d3d2;--grad:linear-gradient(135deg,#f4d3d2 0%,#f8bbd0 100%);--dark:#6d5959;--gold:#d4af37;--bg:#fffafa;--line:#f1dcdc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Lora',serif;color:#4a4a4a;line-height:1.7;overflow-x:hidden;background-color:var(--bg);
+  background-image:radial-gradient(rgba(212,175,55,.2) 1px,transparent 1.4px);background-size:26px 26px}
+h1{font-family:'Playfair Display',serif}
+h2,h3,h4,nav a,.sub-title,.chip,.btn,.ref,.bubbles,.cover-cta{font-family:'Montserrat',sans-serif}
 
-    html { scroll-behavior: smooth; }
-    
-    body {
-      margin: 0;
-      font-family: 'Lora', serif;
-      background-color: var(--bg);
-      color: #4a4a4a;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
+/* header */
+header{position:relative;height:clamp(300px,46vh,430px);display:flex;align-items:center;justify-content:center;background:var(--grad);overflow:hidden;border-bottom:2px solid var(--gold)}
+#traces{position:absolute;inset:0;width:100%;height:100%}
+#traces .t{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#traces .p{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:14 1200;stroke-dashoffset:14;animation:pulse 11s linear infinite}
+#traces .via{fill:var(--bg);stroke:var(--gold);stroke-width:2}
+@keyframes pulse{to{stroke-dashoffset:-1200}}
+.chip-ic{position:relative;z-index:2;background:rgba(255,250,250,.95);border:1.5px solid var(--gold);border-radius:14px;padding:1.5rem 3rem;text-align:center;box-shadow:0 14px 40px rgba(109,89,89,.18)}
+.chip-ic::before{content:"";position:absolute;top:12px;left:12px;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+header h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);font-style:italic;color:var(--dark);letter-spacing:1px;line-height:1.25}
+.sub-title{margin:.3rem 0 0;font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:#777}
 
-    h1 { font-family: 'Playfair Display', serif; }
-    h2, h3, h4, nav a, .sub-title, .skill-tag, .reset-btn, .contact-link, .resume-meta { font-family: 'Montserrat', sans-serif; }
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem;padding:.9rem 1rem;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--pink)}
+nav a{text-decoration:none;color:var(--dark);font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+nav a:hover{color:var(--rose)}
 
-    header {
-      height: 26vh;
-      min-height: 165px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--gradient-pink);
-      position: relative;
-      text-align: center;
-      clip-path: ellipse(150% 100% at 50% 0%);
-    }
+section{max-width:1040px;margin:0 auto;padding:4rem 1.5rem 1rem;scroll-margin-top:40px}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:2.2rem}
+.section-header h2{margin:0;color:var(--rose);font-size:1.25rem;letter-spacing:4px;text-transform:uppercase}
+.section-header::after{content:"";flex:1;height:9px;background:
+  radial-gradient(circle at calc(100% - 4.5px) 50%,var(--bg) 2px,var(--gold) 2.5px 4px,transparent 4.5px),
+  linear-gradient(var(--gold),var(--gold)) left center/calc(100% - 8px) 1.5px no-repeat}
 
-    .pcb-overlay {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 1; opacity: 0.4;
-    }
+.about-grid{display:flex;gap:3.5rem;align-items:flex-start}
+.about-text p:first-child{margin-top:0}
+.portrait{position:relative;flex-shrink:0}
+.portrait::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1.5px solid var(--gold);border-radius:12px}
+.portrait img{position:relative;display:block;width:240px;border-radius:12px}
 
-    .trace {
-      stroke: var(--pcb-gold);
-      stroke-width: 1.5;
-      stroke-dasharray: 1000;
-      stroke-dashoffset: 1000;
-      animation: pcbDraw 4s ease-out forwards;
-      fill: none;
-    }
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.chip{cursor:pointer;background:#fff;border:1px solid var(--pink);border-radius:6px;padding:.45rem .8rem;font-size:.66rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dark)}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+#status{margin:0 0 1.6rem;font-size:.85rem;color:#777}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:2rem}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 40px rgba(229,152,155,.18)}
+.card[hidden]{display:none}
+.cover{display:block;position:relative;width:100%;height:270px;border:0;padding:0;cursor:pointer;background:#fbf3f3;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.contain img{object-fit:contain;padding:10px}
+.card[data-id="exo"] .cover img{object-position:50% 22%}
+.cover-cta{position:absolute;right:10px;bottom:10px;background:rgba(109,89,89,.9);color:#fff;border-radius:6px;padding:.3rem .7rem;font-size:.65rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.cover:hover .cover-cta,.cover:focus-visible .cover-cta{background:var(--rose)}
+.card-body{display:flex;flex-direction:column;flex:1;padding:1.2rem 1.5rem 1.4rem}
+.ref{margin:0;font-size:.65rem;letter-spacing:3px;color:var(--gold);font-weight:600}
+.new{background:var(--rose);color:#fff;border-radius:4px;padding:2px 8px;margin-left:8px;letter-spacing:1px;text-transform:uppercase}
+.card h3{margin:.4rem 0 0;font-size:1.02rem;line-height:1.45;color:#444}
+.card p{font-size:.93rem}
+.bubbles{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 0 0;margin:auto 0 0;border-top:1px dashed var(--pink)}
+.bubbles li{font-size:.62rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--dark);background:#fdf0f0;border:1px solid var(--pink);border-radius:999px;padding:.15rem .65rem}
+.bubbles li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
 
-    @keyframes pcbDraw { to { stroke-dashoffset: 0; } }
+.btn{display:inline-block;text-decoration:none;cursor:pointer;background:#fff;border:1px solid var(--rose);color:var(--dark);border-radius:8px;padding:.65rem 1.25rem;font-size:.72rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase}
+.btn:hover{background:var(--rose);color:#fff}
+.btn.solid{background:var(--rose);color:#fff}
+.btn.solid:hover{background:var(--dark);border-color:var(--dark)}
+.download{margin:-.8rem 0 1.4rem}
 
-    .hero-text { position: relative; z-index: 10; }
-    header h1 { margin: 0; font-size: clamp(1.85rem, 6vw, 3rem); color: var(--accent-dark); font-style: italic; letter-spacing: 1px; }
-    .sub-title { margin: 0.25rem 0 0; color: #777; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 300; }
+.resume-box,.contact-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2.2rem}
+.resume-block{margin-bottom:2rem}
+.resume-block:last-child{margin-bottom:0}
+.resume-block h3{margin:0 0 1rem;font-size:.9rem;color:var(--dark);text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid var(--pink);padding-bottom:.4rem}
+.resume-item{margin-bottom:1.25rem}
+.resume-item h4{margin:0;font-size:.9rem}
+.resume-meta{font-size:.7rem;color:#777;text-transform:uppercase;letter-spacing:1px;margin:.2rem 0 .5rem}
+.resume-box ul{margin:.35rem 0 0;padding-left:1.2rem}
+.contact-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.contact-card p{margin:0}
+.contact-links{display:flex;flex-wrap:wrap;gap:.8rem}
+footer{margin-top:4rem;text-align:center;padding:2.5rem 1rem;background:var(--grad);border-top:2px solid var(--gold);font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase}
 
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 2.5rem;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      padding: 0.9rem 1.2rem;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      border-bottom: 1px solid var(--soft-pink);
-    }
+dialog{width:min(980px,94vw);max-height:94vh;border:1.5px solid var(--gold);border-radius:14px;padding:0;background:var(--bg);color:inherit}
+dialog::backdrop{background:rgba(48,36,36,.85)}
+.g-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem}
+.g-head h3{margin:0;font-size:.85rem;color:var(--dark)}
+.stage{position:relative;height:min(66vh,640px);background:#241d1d;display:flex;align-items:center;justify-content:center}
+.stage img,.stage video{max-width:100%;max-height:100%;object-fit:contain}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,250,.92);color:var(--dark);font-size:1.4rem;cursor:pointer}
+#prev{left:10px}#next{right:10px}
+.g-foot{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1.1rem;font-size:.85rem}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:0 1.1rem .9rem}
+.thumbs button{position:relative;flex:0 0 66px;height:50px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:#eee}
+.thumbs button[aria-current="true"]{border-color:var(--rose)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .play::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.35);font-size:.8rem}
 
-    nav a { text-decoration: none; color: var(--accent-dark); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
-    nav a:hover { color: var(--primary-rose); }
+@media (max-width:800px){
+  .about-grid{flex-direction:column-reverse;align-items:center}
+  .contact-card{flex-direction:column;text-align:center}
+  nav{gap:1.2rem}
+  .chip-ic{padding:1.2rem 1.6rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#traces .p{display:none}.card{transition:none}}
 
-    section {
-      padding: 3.5rem 1.5rem;
-      max-width: 950px;
-      margin: 0 auto;
-    }
+/* resume: Montserrat for titles and labels, Lora for reading text, no italics */
+.entry{display:grid;grid-template-columns:120px 1fr;margin-bottom:0}
+.when{font:600 .7rem/1.7 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8a7474;padding:.15rem 1rem 0 0}
+.what{position:relative;border-left:1.5px solid var(--gold);padding:0 0 1.6rem 1.5rem}
+.entry:last-child .what{padding-bottom:0}
+.what::before{content:"";position:absolute;left:-6.5px;top:.35rem;width:7px;height:7px;border-radius:50%;background:#fff;border:2px solid var(--gold);transition:background .2s,box-shadow .2s}
+.entry:hover .what::before{background:var(--rose);box-shadow:0 0 0 4px rgba(229,152,155,.25),0 0 10px 3px var(--rose)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem}
+.resume-box h4{margin:0;font:600 1rem/1.5 'Montserrat',sans-serif;color:#444}
+.gpa{font:600 .68rem 'Montserrat',sans-serif;letter-spacing:1px;color:var(--dark);background:#fdf0f0;border:1px solid var(--pink);border-radius:999px;padding:.15rem .7rem}
+.resume-box p,.resume-box li{font-size:.92rem}
+.what .sub{margin:.2rem 0 .4rem;color:#6b6b6b}
+.award{margin:.6rem 0 0;padding:.5rem .8rem;background:#fdf6f6;border-left:3px solid var(--rose);border-radius:0 8px 8px 0}
 
-    .section-header h2 {
-      color: var(--primary-rose);
-      font-size: 1.4rem;
-      padding-left: 15px;
-      border-left: 3px solid var(--primary-rose);
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-      letter-spacing: 3px;
-    }
-
-    /* --- ABOUT ME --- */
-    .about-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; }
-    
-    .image-container { position: relative; flex-shrink: 0; margin-top: -12px; }
-    
-    .image-container::before {
-      content: "";
-      position: absolute;
-      top: 12px; left: 12px;
-      width: 100%; height: 100%;
-      border: 2px solid var(--primary-rose);
-      border-radius: 12px;
-    }
-
-    .image-container img {
-      position: relative;
-      width: 232px;
-      border-radius: 12px;
-      display: block;
-      box-shadow: 10px 10px 25px rgba(0,0,0,0.06);
-    }
-
-    /* --- FILTERABLE SKILLS LIST --- */
-    .skills-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .skill-tag {
-      background: white;
-      border: 1px solid var(--soft-pink);
-      padding: 0.6rem 1.15rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: 0.25s ease;
-    }
-
-    .skill-tag:hover {
-      border-color: var(--primary-rose);
-      transform: translateY(-2px);
-    }
-
-    .skill-tag.active {
-      background: var(--primary-rose);
-      border-color: var(--primary-rose);
-      color: white;
-    }
-
-    .filter-status {
-      margin-top: 1rem;
-      font-size: 0.85rem;
-      color: #777;
-      min-height: 1.4em;
-    }
-
-    /* --- PROJECTS --- */
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; }
-    
-    .project-card {
-      background: white;
-      border-radius: 20px;
-      padding: 1.8rem;
-      border: 1px solid #f2f2f2;
-      transition: 0.4s ease;
-      position: relative;
-    }
-
-    .project-card.hidden { display: none; }
-
-    .project-card.featured { border: 1px solid var(--primary-rose); box-shadow: 0 10px 30px rgba(229, 152, 155, 0.1); }
-    
-    .featured-label {
-      position: absolute; top: -12px; right: 20px;
-      background: var(--primary-rose); color: white; font-size: 0.65rem; padding: 4px 12px;
-      border-radius: 50px; text-transform: uppercase; font-family: 'Montserrat', sans-serif;
-    }
-
-    .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(229, 152, 155, 0.1); }
-    .project-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1.2rem 0; }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      background: white;
-      border: 1px dashed var(--primary-rose);
-      border-radius: 20px;
-      padding: 2.5rem 1.5rem;
-    }
-
-    .empty-state.visible { display: block; }
-
-    .reset-btn {
-      margin-top: 1rem;
-      background: var(--primary-rose);
-      color: white;
-      border: none;
-      border-radius: 999px;
-      padding: 0.6rem 1.3rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-    }
-
-    /* --- RESUME --- */
-    .resume-box {
-      background: white;
-      border: 1px solid var(--soft-pink);
-      border-radius: 20px;
-      padding: 2.2rem;
-    }
-
-    .resume-block {
-      margin-bottom: 2rem;
-    }
-
-    .resume-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .resume-block h3 {
-      margin: 0 0 1rem;
-      font-size: 0.95rem;
-      color: var(--accent-dark);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border-bottom: 1px solid var(--soft-pink);
-      padding-bottom: 0.4rem;
-    }
-
-    .resume-item {
-      margin-bottom: 1.25rem;
-    }
-
-    .resume-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .resume-item h4 {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #4a4a4a;
-    }
-
-    .resume-meta {
-      font-size: 0.72rem;
-      color: #777;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin: 0.2rem 0 0.5rem;
-    }
-
-    .resume-item ul, .resume-block > ul {
-      margin: 0.35rem 0 0;
-      padding-left: 1.2rem;
-    }
-
-    .resume-item li, .resume-block > ul li {
-      margin-bottom: 0.35rem;
-    }
-
-    /* --- CONTACT --- */
-    .contact-card {
-      background: white;
-      border: 1px solid var(--soft-pink);
-      border-radius: 20px;
-      padding: 2.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .contact-card p {
-      margin: 0;
-      max-width: 520px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .contact-link {
-      text-decoration: none;
-      background: white;
-      border: 1px solid var(--primary-rose);
-      color: var(--accent-dark);
-      padding: 0.65rem 1.25rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: 0.25s ease;
-    }
-
-    .contact-link:hover {
-      background: var(--primary-rose);
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    /* --- FOOTER --- */
-    footer { text-align: center; padding: 5rem 1rem 3rem; background: var(--gradient-pink); clip-path: ellipse(150% 100% at 50% 100%); margin-top: 4rem; }
-    footer p { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
-
-    /* --- ANIMATION --- */
-    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.9s ease-out; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 800px) {
-      .about-grid { flex-direction: column; text-align: center; align-items: center; }
-      .image-container { margin-top: 0; }
-      .contact-card { flex-direction: column; text-align: center; }
-      .contact-links { justify-content: center; }
-    }
-  </style>
+/* scroll = charging the page */
+#charge{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--rose));transform-origin:left;transform:scaleX(0)}
+/* square-wave underline on nav */
+nav a{position:relative;padding-bottom:6px}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:8px;clip-path:inset(0 100% 0 0);transition:clip-path .45s;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 7H4V1H12V7H16' fill='none' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x}
+nav a:hover::after,nav a:focus-visible::after,nav a.on::after{clip-path:inset(0)}
+nav a.on{color:var(--rose)}
+/* current flows along section rules */
+.js .section-header::after{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s ease-out}
+.js .section-header.live::after{clip-path:inset(0)}
+/* parts "power on" as they scroll in */
+.js .pwr{opacity:0;translate:0 24px}
+.js .pwr.live{opacity:1;translate:0 0;transition:opacity .6s,translate .6s,transform .3s,box-shadow .3s,border-color .3s}
+/* status LED on each project */
+.ref{display:flex;align-items:center}
+.ref::after{content:"";width:9px;height:9px;border-radius:50%;margin-left:auto;background:#e6d9d9;transition:background .2s,box-shadow .2s}
+.card:hover .ref::after,.card:focus-within .ref::after{background:var(--rose);box-shadow:0 0 0 3px rgba(229,152,155,.25),0 0 12px 3px var(--rose)}
+.card:hover .bubbles li::before{animation:blink .9s steps(2,jump-none) infinite}
+.card:hover .bubbles li:nth-child(even)::before{animation-delay:.45s}
+@keyframes blink{to{background:var(--rose)}}
+/* resistor divider */
+.resistor{display:block;width:190px;height:34px;margin:3rem auto -1.5rem;overflow:visible}
+.resistor .band{transition:transform .25s}
+.resistor:hover .band{transform:translateY(-4px)}
+.resistor:hover .band:nth-of-type(2){transition-delay:.07s}
+.resistor:hover .band:nth-of-type(3){transition-delay:.14s}
+.resistor:hover .band:nth-of-type(4){transition-delay:.21s}
+.resistor text{font:600 10px Montserrat,sans-serif;fill:var(--dark);letter-spacing:2px;opacity:0;transition:opacity .3s}
+.resistor:hover text{opacity:1}
+/* name chip */
+.chip-ic{cursor:pointer;font:inherit;color:inherit;transition:box-shadow .3s}
+.chip-ic:hover{box-shadow:0 0 0 4px rgba(212,175,55,.25),0 0 45px rgba(255,255,255,.9)}
+.chip-ic:hover::before{animation:blink .6s steps(2,jump-none) infinite;background:var(--gold)}
+header.surge #traces .p{stroke-width:4}
+/* contact: hovering closes the switch and lights the LED */
+.contact-card p{flex:1 1 260px}
+@media (max-width:800px){.contact-card p{flex-basis:auto}}
+.loop{width:100px;height:58px;flex-shrink:0;overflow:visible}
+.loop .wire{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}
+.loop .flow{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 13;opacity:0}
+.loop .arm{stroke:var(--dark);stroke-width:2.5;stroke-linecap:round;transform-origin:42px 14px;transform:rotate(-32deg);transition:transform .3s cubic-bezier(.5,1.8,.5,1)}
+.loop .bulb{fill:#efe3e3;stroke:var(--dark);stroke-width:1.5;transition:fill .3s .15s,filter .3s .15s}
+.loop .rays{stroke:var(--rose);stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .3s .15s}
+.contact-card:is(:hover,:focus-within) .arm{transform:rotate(0)}
+.contact-card:is(:hover,:focus-within) .flow{opacity:1;animation:flow .7s linear infinite}
+.contact-card:is(:hover,:focus-within) .bulb{fill:var(--rose);filter:drop-shadow(0 0 8px var(--rose))}
+.contact-card:is(:hover,:focus-within) .rays{opacity:1}
+@keyframes flow{to{stroke-dashoffset:-14}}
+footer svg{display:block;margin:0 auto 12px}
+@media (prefers-reduced-motion:reduce){.js .pwr{opacity:1;translate:none}.js .section-header::after{clip-path:none;transition:none}.card:hover .bubbles li::before,.chip-ic:hover::before{animation:none}}
+#reset{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:#fff;cursor:pointer;font:600 .55rem 'Montserrat',sans-serif;letter-spacing:1px;color:var(--dark);box-shadow:0 5px 0 var(--gold);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#reset.show{opacity:1;visibility:visible}
+#reset:hover{background:var(--pink)}
+#reset:active{translate:0 4px;box-shadow:0 1px 0 var(--gold)}
+.spark{position:fixed;z-index:99;width:9px;height:2px;border-radius:2px;background:var(--gold);pointer-events:none}
+dialog[open]{animation:crt .35s ease-out}
+@keyframes crt{0%{scale:.6 .01;filter:brightness(3)}55%{scale:1 .03}100%{scale:1 1}}
+.gnd::after{content:"grounded";display:block;font-size:.6rem;letter-spacing:3px;opacity:0;transition:opacity .3s}
+.gnd:hover::after{opacity:.7}
+.gnd svg{margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.loop .flow{animation:none!important}}
+@media (max-width:800px){
+  .entry{grid-template-columns:1fr}
+  .when{padding:0 0 .3rem}
+  .what{border-left:1.5px solid var(--gold)}
+  .when br{display:none}
+  .resume-box{padding:1.4rem}
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <svg class="pcb-overlay" viewBox="0 0 1000 300" preserveAspectRatio="none">
-      <path class="trace" d="M0 20 H 200 V 80 H 400 V 20 H 600" />
-      <path class="trace" d="M700 300 V 200 H 900 V 150 H 1000" />
-      <circle fill="white" cx="200" cy="80" r="4" />
-      <circle fill="white" cx="900" cy="150" r="4" />
-    </svg>
-    <div class="hero-text">
-      <h1>Lily Smith</h1>
-      <p class="sub-title">Electrical Engineering</p>
-    </div>
-  </header>
+<header>
+  <svg id="traces" aria-hidden="true"></svg>
+  <div class="chip-ic" title="Click to power up">
+    <h1>Lily Smith</h1>
+    <p class="sub-title">Electrical Engineering</p>
+  </div>
+</header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Portfolio</a>
-    <a href="#resume">Resume</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<nav>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#resume">Resume</a>
+  <a href="#contact">Contact</a>
+  <span id="charge" aria-hidden="true"></span>
+</nav>
 
-  <section id="about" class="reveal">
-    <div class="section-header"><h2>About Me</h2></div>
-    <div class="about-grid">
-      <div class="about-text">
+<main>
+<section id="about">
+  <div class="section-header"><h2>About Me</h2></div>
+  <div class="about-grid">
+    <div class="about-text">
         <p>Hi! I'm Lily Smith, a Junior Electrical Engineering student at the University of Detroit Mercy. I enjoy building hardware from scratch, debugging circuits, and seeing how ideas on paper turn into working physical systems.</p>
-        <p>I recently completed a Manufacturing Controls Internship at General Motors, where I gained experience working with industrial automation and control systems. I've also worked on STEM curriculum development and as a teaching assistant for high school and early college students, helping them explore circuits, coding, and hands-on lab projects. My internship gave me valuable experience in manufacturing, but I'm interested in exploring different areas of electrical engineering. I am especially interested in product development, testing, and research. I enjoy learning how things work, solving problems, and getting involved in projects from the initial idea through testing and development.</p>
-      </div>
-      <div class="image-container">
-        <img src="me.JPEG" alt="Lily Smith">
-      </div>
+        <p>I recently completed a Manufacturing Controls Internship at General Motors, where I gained experience working with industrial automation and control systems. I've also worked on STEM curriculum development and as a teaching assistant for high school and early college students, helping them explore circuits, coding, and hands-on lab projects.</p>
+        <p>My internship gave me valuable experience in manufacturing, but I'm interested in exploring different areas of electrical engineering. I am especially interested in product development, testing, and research. I enjoy learning how things work, solving problems, and getting involved in projects from the initial idea through testing and development.</p>
     </div>
-  </section>
+    <div class="portrait"><img src="media/me.jpg" alt="Lily Smith"></div>
+  </div>
+</section>
 
-  <section id="skills" class="reveal">
-    <div class="section-header"><h2>Technical Toolkit</h2></div>
-    <ul class="skills-list" role="list">
-      <li><button type="button" class="skill-tag active" data-filter="all">All Projects</button></li>
-      <li><button type="button" class="skill-tag" data-filter="kicad">KiCAD</button></li>
-      <li><button type="button" class="skill-tag" data-filter="multisim">NI Multisim</button></li>
-      <li><button type="button" class="skill-tag" data-filter="matlab">MATLAB</button></li>
-      <li><button type="button" class="skill-tag" data-filter="system-verilog">System Verilog</button></li>
-      <li><button type="button" class="skill-tag" data-filter="python">Python</button></li>
-      <li><button type="button" class="skill-tag" data-filter="c-cpp">C / C++</button></li>
-      <li><button type="button" class="skill-tag" data-filter="embedded">Embedded Systems</button></li>
-      <li><button type="button" class="skill-tag" data-filter="pcb-milling">PCB Milling</button></li>
-      <li><button type="button" class="skill-tag" data-filter="digital-logic">Digital Logic</button></li>
-      <li><button type="button" class="skill-tag" data-filter="arduino">Arduino</button></li>
-      <li><button type="button" class="skill-tag" data-filter="analog">Analog Circuits</button></li>
-      <li><button type="button" class="skill-tag" data-filter="biomedical">Biomedical Engineering</button></li>
-    </ul>
-    <p class="filter-status" id="filter-status">Showing all projects</p>
-  </section>
+<svg class="resistor" viewBox="0 0 190 34" aria-hidden="true"><path d="M0 17H62M128 17H190" stroke="#d4af37" stroke-width="2"/><rect x="62" y="8" width="66" height="18" rx="7" fill="#f4d3d2"/><rect class="band" x="73" y="8" width="6" height="18" fill="#c0392b"/><rect class="band" x="85" y="8" width="6" height="18" fill="#c0392b"/><rect class="band" x="97" y="8" width="6" height="18" fill="#7a4a2b"/><rect class="band" x="113" y="8" width="6" height="18" fill="#d4af37"/><text x="95" y="44" text-anchor="middle">220 Ω ± 5%</text></svg>
 
-  <section id="projects" class="reveal">
-    <div class="section-header"><h2>Portfolio</h2></div>
-    <div class="project-grid">
-      <div class="project-card featured" data-tags="c-cpp embedded">
-        <div class="featured-label">Newest</div>
-        <h3>Low-RAM Microcontroller Photo Booth</h3>
-        <p>Engineered an embedded photo booth on a memory-constrained microcontroller that captures camera frames, processes and dithers image data within strict RAM limits, and transmits bitmaps directly to a thermal receipt printer for instant physical prints.</p>
-        <img src="photobooth.jpg" alt="Microcontroller Thermal Receipt Photo Booth">
-      </div>
+<section id="projects">
+  <div class="section-header"><h2>Projects</h2></div>
+  <div class="chips" role="group" aria-label="Filter projects by skill"><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="c" aria-pressed="false">C / C++</button><button type="button" class="chip" data-filter="emb" aria-pressed="false">Embedded Systems</button><button type="button" class="chip" data-filter="sv" aria-pressed="false">SystemVerilog</button><button type="button" class="chip" data-filter="fpga" aria-pressed="false">FPGA</button><button type="button" class="chip" data-filter="dig" aria-pressed="false">Digital Logic</button><button type="button" class="chip" data-filter="analog" aria-pressed="false">Analog Circuits</button><button type="button" class="chip" data-filter="opamp" aria-pressed="false">Op-Amp Design</button><button type="button" class="chip" data-filter="msim" aria-pressed="false">NI Multisim</button><button type="button" class="chip" data-filter="kicad" aria-pressed="false">KiCad</button><button type="button" class="chip" data-filter="pcb" aria-pressed="false">PCB Design</button><button type="button" class="chip" data-filter="mill" aria-pressed="false">CNC PCB Milling</button><button type="button" class="chip" data-filter="sens" aria-pressed="false">Sensors</button><button type="button" class="chip" data-filter="ard" aria-pressed="false">Arduino</button><button type="button" class="chip" data-filter="labview" aria-pressed="false">LabVIEW</button><button type="button" class="chip" data-filter="py" aria-pressed="false">Python</button><button type="button" class="chip" data-filter="matlab" aria-pressed="false">MATLAB</button><button type="button" class="chip" data-filter="bio" aria-pressed="false">Biomedical</button></div>
+  <p id="status" aria-live="polite">Pick a skill to filter the projects.</p>
+  <div class="grid">
+      <article class="card" data-id="photobooth" data-tags="c emb tiva drv cad">
+        <button type="button" class="cover contain" data-open="photobooth" aria-label="View photos and videos of Low-RAM Microcontroller Photo Booth">
+          <img src="media/photobooth.jpg" alt="Low-RAM Microcontroller Photo Booth" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U01 <span class="new">Newest</span></p>
+          <h3>Low-RAM Microcontroller Photo Booth</h3>
+          <p>Engineered an embedded photo booth on a memory-constrained microcontroller that captures camera frames, processes and dithers image data within strict RAM limits, and transmits bitmaps directly to a thermal receipt printer for instant physical prints.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>C / C++</li><li>Embedded Systems</li><li>Tiva C / ARM</li><li>I2C &amp; uDMA Drivers</li><li>3D Design &amp; Printing</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="karaoke" data-tags="analog opamp msim proto">
+        <button type="button" class="cover contain" data-open="karaoke" aria-label="View photos and videos of Fully Analog Karaoke Machine">
+          <img src="media/karaoke-schematic.jpg" alt="Fully Analog Karaoke Machine" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U02 <span class="new">Newest</span></p>
+          <h3>Fully Analog Karaoke Machine</h3>
+          <p>Built an all-analog audio processing circuit capable of vocal suppression and signal mixing without digital signal processors. Combined operational amplifier stages, active filters, and audio amplifiers to isolate accompaniment tracks and mix live microphone input in real time.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>Analog Circuits</li><li>Op-Amp Design</li><li>NI Multisim</li><li>Prototyping</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="lidar" data-tags="sv fpga dig sens motor solder cad">
+        <button type="button" class="cover contain" data-open="lidar" aria-label="View photos and videos of FPGA LiDAR Distance Gauge">
+          <img src="media/lidar-device.jpg" alt="FPGA LiDAR Distance Gauge" loading="lazy">
+          <span class="cover-cta">View gallery · 6 photos · 1 video</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U03</p>
+          <h3>FPGA LiDAR Distance Gauge</h3>
+          <p>Built a real-time distance gauge in SystemVerilog on a Cmod A7-35T FPGA. A Garmin LIDAR-Lite v3 measures range, custom hardware modules time and filter its PWM signal, and an H-bridge drives an automotive stepper motor gauge, with no microprocessor involved.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>SystemVerilog</li><li>FPGA</li><li>Digital Logic</li><li>Sensors</li><li>Motor Control</li><li>Soldering</li><li>3D Design &amp; Printing</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="robot" data-tags="c emb ard sens motor proto">
+        <button type="button" class="cover" data-open="robot" aria-label="View photos and videos of Autonomous Color Tracking Robot">
+          <img src="media/robot-front.jpg" alt="Autonomous Color Tracking Robot" loading="lazy">
+          <span class="cover-cta">View gallery · 6 photos · 1 video</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U04</p>
+          <h3>Autonomous Color Tracking Robot</h3>
+          <p>Designed and constructed a custom electronic system integrating a PixyCam 3 for color-tracking input, infrared (IR) sensors for obstacle detection, and motor control circuitry, enabling the robot to follow a designated color target while avoiding obstacles.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>C / C++</li><li>Embedded Systems</li><li>Arduino</li><li>Sensors</li><li>Motor Control</li><li>Prototyping</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="finger" data-tags="analog opamp sens labview msim mill bio">
+        <button type="button" class="cover contain" data-open="finger" aria-label="View photos and videos of Precision Finger Force Sensing for Assistive Technologies">
+          <img src="media/finger-poster.jpg" alt="Precision Finger Force Sensing for Assistive Technologies" loading="lazy">
+          <span class="cover-cta">View gallery · 2 photos</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U05</p>
+          <h3>Precision Finger Force Sensing for Assistive Technologies</h3>
+          <p>Developed a high-sensitivity sensing circuit to accurately measure subtle finger forces involved in pinching or pressing an injector, supporting the evaluation of assistive technologies for individuals with limited hand strength or dexterity.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>Analog Circuits</li><li>Op-Amp Design</li><li>Sensors</li><li>LabVIEW</li><li>NI Multisim</li><li>CNC PCB Milling</li><li>Biomedical</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="exo" data-tags="ard c emb sens bio proto">
+        <button type="button" class="cover" data-open="exo" aria-label="View photos and videos of Robotic Arm &amp; Elbow Exoskeleton">
+          <img src="media/exo-wearing.jpg" alt="Robotic Arm &amp; Elbow Exoskeleton" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U06</p>
+          <h3>Robotic Arm &amp; Elbow Exoskeleton</h3>
+          <p>Developed an arm and elbow robotic exoskeleton equipped with force measurement sensors and Arduino / C++ control software to monitor and assist joint movement.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>Arduino</li><li>C / C++</li><li>Embedded Systems</li><li>Sensors</li><li>Biomedical</li><li>Prototyping</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="pcb" data-tags="kicad pcb mill teach solder">
+        <button type="button" class="cover contain" data-open="pcb" aria-label="View photos and videos of PCB Mill &amp; Design">
+          <img src="media/pcb-collage.jpg" alt="PCB Mill &amp; Design" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo · 2 videos</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U07</p>
+          <h3>PCB Mill &amp; Design</h3>
+          <p>Operated a Tormach XS CNC mill to fabricate custom printed circuit boards designed in KiCAD and CircuitMaker, and served as a teaching assistant for a microelectronics teacher bootcamp.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>KiCad</li><li>PCB Design</li><li>CNC PCB Milling</li><li>Teaching</li><li>Soldering</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="clash" data-tags="ard py c nfc proto teach">
+        <button type="button" class="cover contain" data-open="clash" aria-label="View photos and videos of Code Clash Arena">
+          <img src="media/clash-concept.jpg" alt="Code Clash Arena" loading="lazy">
+          <span class="cover-cta">View gallery · 4 photos · 2 videos</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U08</p>
+          <h3>Code Clash Arena</h3>
+          <p>Created a proposal and interactive prototype for Science Central children's science museum combining hands-on coding with robot battles, built using an Arduino Uno, PN532 NFC reader, and Python animations.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>Arduino</li><li>Python</li><li>C / C++</li><li>NFC</li><li>Prototyping</li><li>Teaching</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="ascii" data-tags="c">
+        <button type="button" class="cover contain" data-open="ascii" aria-label="View photos and videos of ASCII Art Game">
+          <img src="media/ascii-collage.jpg" alt="ASCII Art Game" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo · 1 video</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U09</p>
+          <h3>ASCII Art Game</h3>
+          <p>A text-based choose-your-own-adventure game built entirely in C and playable directly on the command line.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>C / C++</li></ul>
+        </div>
+      </article>
+      <article class="card" data-id="matlab" data-tags="matlab data">
+        <button type="button" class="cover contain" data-open="matlab" aria-label="View photos and videos of Data Analysis App">
+          <img src="media/matlab-app.jpg" alt="Data Analysis App" loading="lazy">
+          <span class="cover-cta">View gallery · 1 photo</span>
+        </button>
+        <div class="card-body">
+          <p class="ref">U10</p>
+          <h3>Data Analysis App</h3>
+          <p>A MATLAB-based application that imports text or Excel datasets and generates best-fit curves across user-selected scaled axes.</p>
+          <ul class="bubbles" aria-label="Skills used"><li>MATLAB</li><li>Data Analysis</li></ul>
+        </div>
+      </article>
+  </div>
+</section>
 
-      <div class="project-card featured" data-tags="analog multisim">
-        <div class="featured-label">Newest</div>
-        <h3>Fully Analog Karaoke Machine</h3>
-        <p>Built an all-analog audio processing circuit capable of vocal suppression and signal mixing without digital signal processors. Combined operational amplifier stages, active filters, and audio amplifiers to isolate accompaniment tracks and mix live microphone input in real time.</p>
-        <img src="karaoke.jpg" alt="Fully Analog Karaoke Machine">
-      </div>
+<svg class="resistor" viewBox="0 0 190 34" aria-hidden="true"><path d="M0 17H62M128 17H190" stroke="#d4af37" stroke-width="2"/><rect x="62" y="8" width="66" height="18" rx="7" fill="#f4d3d2"/><rect class="band" x="73" y="8" width="6" height="18" fill="#e6c229"/><rect class="band" x="85" y="8" width="6" height="18" fill="#7d4f9e"/><rect class="band" x="97" y="8" width="6" height="18" fill="#c0392b"/><rect class="band" x="113" y="8" width="6" height="18" fill="#d4af37"/><text x="95" y="44" text-anchor="middle">4.7 kΩ ± 5%</text></svg>
 
-      <div class="project-card" data-tags="biomedical arduino c-cpp embedded">
-        <h3>Robotic Arm &amp; Elbow Exoskeleton</h3>
-        <p>Developed an arm and elbow robotic exoskeleton equipped with force measurement sensors and Arduino / C++ control software to monitor and assist joint movement.</p>
-        <img src="exoskeleton.jpg" alt="Robotic Arm and Elbow Exoskeleton">
-      </div>
-
-      <div class="project-card" data-tags="system-verilog digital-logic">
-        <h3>FPGA Digital Logic Distance Sensor</h3>
-        <p>Designed and implemented an ultrasonic distance measurement system using pure digital logic on an FPGA. Built custom hardware description modules to trigger sensor pulses, measure echo timing intervals, and output real-time distance readings without relying on a traditional microcontroller.</p>
-        <img src="fpga_sensor.jpg" alt="FPGA Digital Logic Distance Sensor">
-      </div>
-
-      <div class="project-card" data-tags="c-cpp embedded arduino">
-        <h3>Autonomous Color Tracking Robot</h3>
-        <p>Designed and constructed a custom electronic system integrating a PixyCam 3 for color-tracking input, infrared (IR) sensors for obstacle detection, and motor control circuitry, enabling the robot to follow a designated color target while avoiding obstacles.</p>
-        <img src="robot.JPG" alt="Autonomous Color Tracking Robot">
-      </div>
-
-      <div class="project-card" data-tags="analog multisim kicad biomedical">
-        <h3>Precision Finger Force Sensing for Assistive Technologies</h3>
-        <p>Developed a high-sensitivity sensing circuit to accurately measure subtle finger forces involved in pinching or pressing an injector, supporting the evaluation of assistive technologies for individuals with limited hand strength or dexterity.</p>
-        <img src="finger.jpg" alt="Precision Finger Force Sensing">
-      </div>
-      
-      <div class="project-card" data-tags="kicad pcb-milling">
-        <h3>PCB Mill & Design</h3>
-        <p>Operated a Tormach XS CNC mill to fabricate custom printed circuit boards designed in KiCAD and CircuitMaker, and served as a teaching assistant for a microelectronics teacher bootcamp.</p>
-        <img src="pcb.png" alt="PCB Mill and Design">
-      </div>
-
-      <div class="project-card" data-tags="arduino python c-cpp">
-        <h3>Code Clash Arena</h3>
-        <p>Created a proposal and interactive prototype for Science Central children's science museum combining hands-on coding with robot battles, built using an Arduino Uno, PN532 NFC reader, and Python animations.</p>
-        <img src="codeclash.JPG" alt="Code Clash Arena">
-      </div>
-
-      <div class="project-card" data-tags="c-cpp">
-        <h3>ASCII Art Game</h3>
-        <p>A text-based choose-your-own-adventure game built entirely in C and playable directly on the command line.</p>
-        <img src="textgame1.png" alt="ASCII Art Game">
-      </div>
-
-      <div class="project-card" data-tags="matlab">
-        <h3>Data Analysis App</h3>
-        <p>A MATLAB-based application that imports text or Excel datasets and generates best-fit curves across user-selected scaled axes.</p>
-        <img src="app.png" alt="Data Analysis App">
-      </div>
-    </div>
-
-    <div class="empty-state" id="empty-state">
-      <p>No projects tagged with that skill yet.</p>
-      <button type="button" class="reset-btn" id="reset-filter">Show All Projects</button>
-    </div>
-  </section>
-
-  <section id="resume" class="reveal">
-    <div class="section-header"><h2>Resume</h2></div>
-    <div class="resume-box">
+<section id="resume">
+  <div class="section-header"><h2>Resume</h2></div>
+  <p class="download"><a class="btn solid" href="Lily-Smith-Resume.pdf" download>↓ Download PDF</a></p>
+  <div class="resume-box">
       <div class="resume-block">
         <h3>Education</h3>
-        <div class="resume-item">
-          <h4>University of Detroit Mercy — Detroit, MI</h4>
-          <p class="resume-meta">Bachelor of Electrical Engineering • Expected May 2028 • GPA: 3.71</p>
-          <p>Clare Boothe Luce Scholarship for Women in Engineering (Merit-Based Full Tuition Recipient).</p>
-        </div>
-        <div class="resume-item">
-          <h4>Purdue University Fort Wayne — Fort Wayne, IN</h4>
-          <p class="resume-meta">Bachelor of Science in Electrical Engineering (Pre-Engineering Coursework) • Aug 2023 – May 2025 • GPA: 3.86 / 4.00</p>
+        <div class="entry">
+          <div class="when">Expected <br>May 2028</div>
+          <div class="what">
+            <div class="top"><h4>University of Detroit Mercy</h4><span class="gpa">GPA 3.71</span></div>
+            <p class="sub">Bachelor of Electrical Engineering · Detroit, MI</p><p class="award"><strong>Clare Boothe Luce Scholarship</strong> for Women in Engineering · merit-based full tuition</p>
+          </div>
+        </div><div class="entry">
+          <div class="when">Aug 2023 – <br>May 2025</div>
+          <div class="what">
+            <div class="top"><h4>Purdue University Fort Wayne</h4><span class="gpa">GPA 3.86 / 4.00</span></div>
+            <p class="sub">B.S. in Electrical Engineering (Pre-Engineering Coursework) · Fort Wayne, IN</p>
+          </div>
         </div>
       </div>
 
       <div class="resume-block">
         <h3>Experience</h3>
-        <div class="resume-item">
-          <h4>Paint Process Intern — General Motors (Lake Orion, MI)</h4>
-          <p class="resume-meta">May 2026 – August 2026</p>
-          <ul>
+        <div class="entry">
+          <div class="when">May 2026 – <br>August 2026</div>
+          <div class="what">
+            <div class="top"><h4>Paint Process Intern</h4></div>
+            <p class="sub">General Motors · Lake Orion, MI</p><ul>
             <li>Designed and evaluated masking concepts with cross-functional engineering teams to protect critical components while meeting safety and quality requirements.</li>
             <li>Automated processing of hundreds of robot fault logs to highlight recurring issues and speed up root-cause analysis.</li>
             <li>Supported programming and fine-tuning of industrial robots using teach pendants and offline tools to improve path quality and cycle time.</li>
             <li>Helped develop a vision-based inspection concept to detect wear or damage on production tooling automatically.</li>
             <li>Analyzed tooling and material options using cost, durability, and manufacturability criteria for high-volume production.</li>
           </ul>
+          </div>
         </div>
 
-        <div class="resume-item">
-          <h4>Research Assistant — University of Detroit Mercy (Detroit, MI)</h4>
-          <p class="resume-meta">May 2025 – Present</p>
-          <ul>
+        <div class="entry">
+          <div class="when">May 2025 – <br>Present</div>
+          <div class="what">
+            <div class="top"><h4>Research Assistant</h4></div>
+            <p class="sub">University of Detroit Mercy · Detroit, MI</p><ul>
             <li>Conducted background research and prototyping for sensor testing and exoskeleton applications.</li>
             <li>Designed, built, and tested circuits using LabVIEW for data acquisition.</li>
             <li>Supported a microelectronics teacher bootcamp covering PCB design (KiCad, CircuitMaker, Multisim), semiconductor/wafer fabrication, soldering labs, and CNC vs. outsourced PCB fabrication.</li>
             <li>Operated and configured a Tormach XS CNC mill to fabricate custom PCB designs.</li>
           </ul>
+          </div>
         </div>
       </div>
 
@@ -505,67 +420,369 @@
         </ul>
       </div>
     </div>
-  </section>
+</section>
 
-  <section id="contact" class="reveal">
-    <div class="section-header"><h2>Contact</h2></div>
-    <div class="contact-card">
-      <p>Want to connect about projects or opportunities?</p>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:smithle3@udmercy.edu">Email</a>
-        <a class="contact-link" href="https://www.linkedin.com/in/lily-smith-35650a313/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="contact-link" href="https://github.com/lilysmith8" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<svg class="resistor" viewBox="0 0 190 34" aria-hidden="true"><path d="M0 17H62M128 17H190" stroke="#d4af37" stroke-width="2"/><rect x="62" y="8" width="66" height="18" rx="7" fill="#f4d3d2"/><rect class="band" x="73" y="8" width="6" height="18" fill="#7a4a2b"/><rect class="band" x="85" y="8" width="6" height="18" fill="#222"/><rect class="band" x="97" y="8" width="6" height="18" fill="#e67e22"/><rect class="band" x="113" y="8" width="6" height="18" fill="#d4af37"/><text x="95" y="44" text-anchor="middle">10 kΩ ± 5%</text></svg>
+
+<section id="contact">
+  <div class="section-header"><h2>Contact</h2></div>
+  <div class="contact-card">
+    <p>Always happy to talk circuits, projects, or whatever you're building.</p>
+    <svg class="loop" viewBox="0 0 130 74" aria-hidden="true">
+      <path class="wire" d="M42 14H12V58H108V46M108 26V14H62M32 58"/><path class="flow" d="M62 14H108V58H12V14H42"/>
+      <line class="arm" x1="42" y1="14" x2="62" y2="14"/><circle cx="42" cy="14" r="3" fill="#d4af37"/><circle cx="62" cy="14" r="3" fill="#d4af37"/>
+      <circle class="bulb" cx="108" cy="36" r="10"/><path class="rays" d="M122 36h7M119 25l5-5M119 47l5 5"/>
+    </svg>
+    <div class="contact-links">
+      <a class="btn" href="mailto:smithle3@udmercy.edu">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/lily-smith-35650a313/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/lilysmith8" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <footer>
-    <p>© 2026 Lily Smith</p>
-    <p style="font-size: 10px; opacity: 0.6; margin-top: 20px;">if you made it this far, thank you for your time!</p>
-  </footer>
+<footer>
+  <div class="gnd"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 0V10M3 10H27M8 17H22M12 24H18" stroke="#6d5959" stroke-width="2" fill="none"/></svg></div>
+  <div>© 2026 Lily Smith</div>
+  <div style="font-size:10px;opacity:.6;margin-top:14px">if you made it this far, thank you for your time!</div>
+</footer>
 
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('active');
-      });
-    }, { threshold: 0.1 });
+<button type="button" id="reset" aria-label="Back to top">RESET</button>
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+<dialog id="gallery" aria-labelledby="g-title">
+  <div class="g-head"><h3 id="g-title"></h3><button type="button" class="btn" id="close">Close</button></div>
+  <div class="stage">
+    <div id="slide" style="display:contents"></div>
+    <button type="button" class="nav-btn" id="prev" aria-label="Previous">‹</button>
+    <button type="button" class="nav-btn" id="next" aria-label="Next">›</button>
+  </div>
+  <div class="g-foot"><span id="caption"></span><span id="counter"></span></div>
+  <div class="thumbs" id="thumbs"></div>
+</dialog>
 
-    const filterButtons = document.querySelectorAll('.skill-tag');
-    const projectCards = document.querySelectorAll('.project-card');
-    const filterStatus = document.getElementById('filter-status');
-    const emptyState = document.getElementById('empty-state');
-    const resetBtn = document.getElementById('reset-filter');
+<script>
+/* ---- To add photos or videos: put the file in /media and add a line here.
+        Videos need a matching "name-thumb.jpg". ---- */
+const MEDIA = {
+  "photobooth": {
+    "title": "Low-RAM Microcontroller Photo Booth",
+    "items": [
+      [
+        "photobooth.jpg",
+        "The finished booth with its curtain and two front buttons"
+      ]
+    ]
+  },
+  "karaoke": {
+    "title": "Fully Analog Karaoke Machine",
+    "items": [
+      [
+        "karaoke-schematic.jpg",
+        "Circuit schematic"
+      ]
+    ]
+  },
+  "lidar": {
+    "title": "FPGA LiDAR Distance Gauge",
+    "items": [
+      [
+        "lidar-device.jpg",
+        "The finished gauge"
+      ],
+      [
+        "lidar-video.mp4",
+        "Project walkthrough video"
+      ],
+      [
+        "lidar-poster.jpg",
+        "Research poster"
+      ],
+      [
+        "lidar-poster-team.jpg",
+        "Presenting our poster"
+      ],
+      [
+        "lidar-presenting.jpg",
+        "Talking through the design"
+      ],
+      [
+        "lidar-symposium.jpg",
+        "At the symposium"
+      ],
+      [
+        "lidar-certificates.jpg",
+        "Certificates"
+      ]
+    ]
+  },
+  "robot": {
+    "title": "Autonomous Color Tracking Robot",
+    "items": [
+      [
+        "robot-front.jpg",
+        "Front view"
+      ],
+      [
+        "robot-video.mp4",
+        "Project video from @UDMCES"
+      ],
+      [
+        "robot-team.jpg",
+        "Working on the robot"
+      ],
+      [
+        "robot-handoff.jpg",
+        "Robot in hand"
+      ],
+      [
+        "robot-demo.jpg",
+        "Hallway demo"
+      ],
+      [
+        "robot-testing.jpg",
+        "Testing and debugging"
+      ],
+      [
+        "robot-poster.jpg",
+        "With our poster"
+      ]
+    ]
+  },
+  "finger": {
+    "title": "Precision Finger Force Sensing for Assistive Technologies",
+    "items": [
+      [
+        "finger-poster.jpg",
+        "Research poster"
+      ],
+      [
+        "finger-board.jpg",
+        "Milled circuit board for the FlexiForce sensor"
+      ]
+    ]
+  },
+  "exo": {
+    "title": "Robotic Arm & Elbow Exoskeleton",
+    "items": [
+      [
+        "exo-wearing.jpg",
+        "Wearing the exoskeleton"
+      ]
+    ]
+  },
+  "pcb": {
+    "title": "PCB Mill & Design",
+    "items": [
+      [
+        "pcb-collage.jpg",
+        "Bootcamp, milled boards and toolpaths"
+      ],
+      [
+        "pcb-mill-1.mp4",
+        "Tormach XS milling a board"
+      ],
+      [
+        "pcb-mill-2.mp4",
+        "Drilling and engraving"
+      ]
+    ]
+  },
+  "clash": {
+    "title": "Code Clash Arena",
+    "items": [
+      [
+        "clash-concept.jpg",
+        "Exhibit concept"
+      ],
+      [
+        "clash-collage.jpg",
+        "Concept, wiring and interface"
+      ],
+      [
+        "clash-nfc.mp4",
+        "NFC reader triggering the animation"
+      ],
+      [
+        "clash-sprite.mp4",
+        "Robot sprite animation"
+      ],
+      [
+        "clash-blocks.jpg",
+        "Block coding interface"
+      ],
+      [
+        "clash-drawing.jpg",
+        "Exhibit drawing"
+      ]
+    ]
+  },
+  "ascii": {
+    "title": "ASCII Art Game",
+    "items": [
+      [
+        "ascii-collage.jpg",
+        "ASCII art rooms"
+      ],
+      [
+        "ascii-play.mp4",
+        "Gameplay"
+      ]
+    ]
+  },
+  "matlab": {
+    "title": "Data Analysis App",
+    "items": [
+      [
+        "matlab-app.jpg",
+        "App interface"
+      ]
+    ]
+  }
+};
 
-    function applyFilter(filterValue, labelText) {
-      filterButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === filterValue);
-      });
-
-      let visibleCount = 0;
-      projectCards.forEach(card => {
-        const tags = (card.dataset.tags || '').split(/\s+/);
-        const matches = filterValue === 'all' || tags.includes(filterValue);
-        card.classList.toggle('hidden', !matches);
-        if (matches) visibleCount++;
-      });
-
-      emptyState.classList.toggle('visible', visibleCount === 0);
-      filterStatus.textContent = filterValue === 'all'
-        ? `Showing all ${visibleCount} projects`
-        : `Showing ${visibleCount} project${visibleCount === 1 ? '' : 's'} for ${labelText}`;
+/* header circuit traces, routed out from the name "chip" */
+const svg = document.getElementById('traces'), ic = document.querySelector('.chip-ic');
+function drawTraces(){
+  const W = svg.clientWidth, H = svg.clientHeight, s = svg.getBoundingClientRect(), r = ic.getBoundingClientRect();
+  const L = r.left - s.left, R = r.right - s.left, T = r.top - s.top, B = r.bottom - s.top;
+  let out = '', n = 0;
+  const trace = d => {
+    out += `<path class="t" d="${d}"/>`;
+    if (n++ % 3 === 0) out += `<path class="p" style="animation-delay:${(1.5 + n*1.7%9).toFixed(2)}s" d="${d}"/>`;
+  };
+  const via = (x,y) => out += `<circle class="via" cx="${x}" cy="${y}" r="4"/>`;
+  const pin = (x,y,w,h) => out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#d4af37"/>`;
+  // left and right sides
+  const rows = 7, step = (B - T - 24) / (rows - 1);
+  for (const [edge, dir, far] of [[L,-1,0],[R,1,W]]){
+    for (let i = 0; i < rows; i++){
+      const y = T + 12 + i*step, k = i - 3, y2 = y + k*26, run = 14 + (3-Math.abs(k))*14;
+      const x1 = edge + dir*run, x2 = x1 + dir*Math.abs(y2-y);
+      pin(dir<0 ? edge-9 : edge, y-3, 9, 6);
+      const short = i % 3 === 1, end = short ? x2 + dir*Math.max(24,(Math.abs(far-x2))*.35) : far;
+      trace(`M${edge} ${y}H${x1}L${x2} ${y2}H${end}`);
+      if (short) via(end, y2);
     }
+  }
+  // top and bottom pins
+  const cols = Math.max(5, Math.floor((R-L)/34)), gap = (R-L-40)/(cols-1), mid = (cols-1)/2;
+  for (const [edge, dir, far] of [[T,-1,0],[B,1,H]]){
+    for (let i = 0; i < cols; i++){
+      const x = L + 20 + i*gap, k = i - mid, y1 = edge + dir*16, bend = Math.abs(k)*7;
+      const x2 = x + Math.sign(k)*bend, y2 = y1 + dir*bend;
+      pin(x-3, dir<0 ? edge-9 : edge, 6, 9);
+      const short = i % 2 === 0, end = short ? y2 + dir*10 : far;
+      trace(`M${x} ${edge}V${y1}L${x2} ${y2}V${end}`);
+      if (short) via(x2, end);
+    }
+  }
+  // corner buses
+  for (const [cx,cy,sx,sy] of [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]]){
+    for (let j = 0; j < 3; j++){
+      const o = 16 + j*12, len = W*.09 + j*14, x = cx + sx*len, y = cy + sy*(o+22);
+      trace(`M${cx} ${cy+sy*o}H${x}L${x+sx*22} ${y}H${x+sx*50}`); via(x+sx*50, y);
+    }
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = out;
+}
+addEventListener('resize', drawTraces); document.fonts.ready.then(drawTraces); drawTraces();
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.dataset.filter, btn.textContent.trim());
-        document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+/* skill filter */
+const chips = [...document.querySelectorAll('.chip')], cards = [...document.querySelectorAll('.card')];
+chips.forEach(c => c.addEventListener('click', () => {
+  const f = c.dataset.filter; let shown = 0;
+  chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+  cards.forEach(card => { card.hidden = !(f === 'all' || card.dataset.tags.split(' ').includes(f)); if (!card.hidden) shown++; });
+  document.getElementById('status').textContent = f === 'all' ? `Showing all ${shown} projects` : `Showing ${shown} project${shown===1?'':'s'} for ${c.textContent}`;
+}));
 
-    resetBtn.addEventListener('click', () => applyFilter('all', 'All Projects'));
-  </script>
+/* gallery */
+const dlg = document.getElementById('gallery'), slide = document.getElementById('slide'), thumbs = document.getElementById('thumbs');
+let items = [], idx = 0;
+const thumbOf = f => 'media/' + f.replace('.mp4','-thumb.jpg');
+function show(i){
+  idx = (i + items.length) % items.length;
+  const [file, cap] = items[idx], video = file.endsWith('.mp4');
+  const el = document.createElement(video ? 'video' : 'img');
+  el.src = 'media/' + file;
+  if (video){ el.controls = true; el.playsInline = true; el.poster = thumbOf(file); } else el.alt = cap;
+  slide.replaceChildren(el);
+  document.getElementById('caption').textContent = cap;
+  document.getElementById('counter').textContent = `${idx+1} / ${items.length}`;
+  [...thumbs.children].forEach((b,j) => b.setAttribute('aria-current', j === idx));
+}
+document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+  const p = MEDIA[btn.dataset.open]; items = p.items;
+  document.getElementById('g-title').textContent = p.title;
+  thumbs.replaceChildren(...items.map(([file, cap], j) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', cap);
+    if (file.endsWith('.mp4')) b.className = 'play';
+    const im = document.createElement('img'); im.src = thumbOf(file); im.alt = ''; b.append(im);
+    b.onclick = () => show(j); return b;
+  }));
+  const one = items.length < 2;
+  document.getElementById('prev').hidden = document.getElementById('next').hidden = thumbs.hidden = one;
+  dlg.showModal(); document.body.style.overflow = 'hidden'; show(0);
+}));
+document.getElementById('prev').onclick = () => show(idx-1);
+document.getElementById('next').onclick = () => show(idx+1);
+document.getElementById('close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { slide.replaceChildren(); document.body.style.overflow = ''; });
+dlg.addEventListener('keydown', e => {
+  if (e.target.tagName === 'VIDEO') return;
+  if (e.key === 'ArrowLeft') show(idx-1);
+  if (e.key === 'ArrowRight') show(idx+1);
+});
+let x0 = null;
+slide.parentElement.addEventListener('touchstart', e => x0 = e.target.tagName === 'VIDEO' ? null : e.touches[0].clientX, {passive:true});
+slide.parentElement.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(idx + (d < 0 ? 1 : -1)); }, {passive:true});
+
+/* power-on scroll effects */
+document.documentElement.classList.add('js');
+const parts = document.querySelectorAll('.card, .resume-box, .contact-card, .portrait');
+parts.forEach(p => p.classList.add('pwr'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('live'); io.unobserve(e.target); } }), {threshold:.08});
+document.querySelectorAll('.pwr, .section-header').forEach(el => io.observe(el));
+
+const links = [...document.querySelectorAll('nav a')], charge = document.getElementById('charge');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  charge.style.transform = `scaleX(${max ? scrollY/max : 0})`;
+  let cur = null;
+  links.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight*.4) cur = a; });
+  if (max - scrollY < 4) cur = links[links.length-1];
+  links.forEach(a => a.classList.toggle('on', a === cur));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* click the name to speed up the signals for a few seconds */
+let surge;
+const speed = rate => svg.getAnimations({subtree:true}).forEach(an => {
+  if (rate > 1 && (an.currentTime || 0) < an.effect.getTiming().delay) an.currentTime = an.effect.getTiming().delay;
+  an.updatePlaybackRate(rate);
+});
+ic.addEventListener('click', () => {
+  const h = document.querySelector('header'); h.classList.add('surge'); speed(9);
+  clearTimeout(surge); surge = setTimeout(() => { h.classList.remove('surge'); speed(1); }, 2600);
+});
+
+
+/* reset button = back to top */
+const reset = document.getElementById('reset');
+addEventListener('scroll', () => reset.classList.toggle('show', scrollY > 600), {passive:true});
+reset.onclick = () => scrollTo({top:0});
+
+/* tiny sparks when you press a button */
+addEventListener('pointerdown', e => {
+  if (!e.target.closest('.btn, .chip, .chip-ic, #reset') || e.target.closest('dialog') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 7; i++){
+    const s = document.createElement('i'), a = i/7*360 + Math.random()*30;
+    s.className = 'spark'; s.style.left = e.clientX+'px'; s.style.top = e.clientY+'px'; document.body.append(s);
+    s.animate([{transform:`rotate(${a}deg) translateX(6px)`,opacity:1},{transform:`rotate(${a}deg) translateX(32px)`,opacity:0}],{duration:420,easing:'ease-out'}).onfinish = () => s.remove();
+  }
+});
+</script>
 </body>
 </html>
